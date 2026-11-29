@@ -10,35 +10,33 @@ filters:
 
 # Mechanizing metamathematics with modal logic
 
-I think you can divide the proof of Gödel's incompleteness theorems into the interesting part and the routine part.
+I think you can divide the proof of Gödel's incompleteness theorems into the interesting part and the boring part.
 
 The interesting part is the construction of the Gödel sentence in Peano arithmetic.
-When I say it's interesting, it's not that I don't think it's tedious.
-But this is where all the conceptual action is.
-The great insights that number theory can express its own rules, and sentences can refer to themselves.
+I mean conceptually interesting, because as tedious as the construction gets, it expresses Gödel's great insights: that number theory can express its own rules, and that sentences can implicitly refer to themselves.
 
 From there, the incompleteness theorems themselves are a logical exercise.
+That's what I call the boring part, because as fun as it is, there's nothing new conceptually.
 
-What I think is charming about modal logic is that you can make the conceptually boring part completely mechanical.
-To me at least, it is appealing to be able to compute from the Gödel sentence to the unprovability of the consistency of arithmetic by a procedure as algorithmic as long division.
+With modal logic, you can make the conceptually boring part completely mechanical.
+Modal logic has a decision procedure, and doing it on paper feels like doing long division in elementary school.
+But what you're doing has metamathematical meaning.
+Modal logic can take you from the Gödel sentence to the unprovability of the consistency of arithmetic.
 
+I don't think I can teach you how to do modal logic in a post, but I want to show you what modal logic _can_ do.
+My post will show you which metamathematical arguments can be formalized in modal logic, and thus mechanized.
 
 ## Provability and possibility
 
-Modal logic was developed by philosophers to formalize arguments about the concepts of necessity and possibility.
+We'll write the provability predicate of $\PA$ as a box: $\Box P$ means $\Prov{\gn{A}}$.
+Modal logic provides the rules for the behavior of this box.
 
-The new symbols are a box and a diamond. $\Box P$ means necessarily $P$, and $\Diamond P$ means possibly $P$.
+Actually, there are different modal logics with different axioms.
+To start, we take [the Löb conditions for a provability predicate](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions) into modal logic.
+The resulting modal logic is called $\KF$.
 
-To do metamathematics in modal logic, we instead interpret $\Box P$ in terms of provability.
-We will assume a formal system $\PA$ for first-order Peano arithmetic.
-Such a system has a provability predicate $\Prov(\gn{A})$ representing the provability of the sentence $A$, where $\gn{A}$ is the numeric Gödel code of the sentence.
-We will interpret a sentence $\Box P$ by replacing the sentence $P$ with some sentence $A$ of Peano arithmetic, and interpreting $\Box P$ as $\Prov(\gn{A})$.
-
-I'll avoid the possibility operator to keep things simple, except to note that I think the provability interpretation of "possibility" fits well with the English word.
-In modal logic, the relationship of necessity and possibility is that $\Diamond P$ iff $\lnot \Box \lnot P$.
-Interpreting the box as provability, our notion of possibility is that there's no disproof of $P$.
-
-As it turns out, [the standard conditions a provability predicate must satisfy](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions) precisely match the axioms of a system of modal logic, known to philosophers as $\KF$.
+$\KF$ is not the system people call "provability logic", and we'll see later what it's missing.
+But it's enough for formal versions of both of Gödel's incompleteness theorems, so let's see that first.
 
 ## The Gödel sentence and consistency as sentences of modal logic
 
@@ -53,9 +51,6 @@ The logic also has a symbol $\bot$ representing falsehood, equivalent to proposi
 Our modal analogue of consistency is the claim that $\bot$ has no proof: $\lnot\Box\bot$.
 
 ## A modal logic analogue of the first incompleteness theorem
-
-I won't give any proofs of $\KF$ theorems.
-We'll just talk about what metamathematical arguments can be made in it, and what's missing.
 
 I'll write premises above a line and conclusions below it:
 
