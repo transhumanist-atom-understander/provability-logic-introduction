@@ -8,7 +8,9 @@ The interesting part is the construction of the Gödel sentence in Peano arithme
 I mean conceptually interesting, because as tedious as the construction gets, it expresses Gödel’s great insights: that number theory can express its own rules, and that sentences can implicitly refer to themselves.
 
 From there, the incompleteness theorems themselves are a logical exercise.
-That’s what I call the boring part, because as fun as it is, there’s nothing new conceptually.
+That’s what I call the boring part.
+To me it’s not really boring, because logical exercises are fun.
+But there’s nothing new conceptually.
 
 With modal logic, you can make the conceptually boring part completely mechanical.
 Modal logic has a decision procedure, and doing it on paper feels like doing long division in elementary school.
@@ -30,10 +32,7 @@ The Gödel sentence will appear in modal logic as a sentence equivalent to its o
 G \leftrightarrow \lnot\Box G
 ```
 
-$G$ is just an elementary symbol of the logic, a “sentence letter” as some say.
-I’ll be putting sentence letters in lowercase, whereas arbitrary sentences are uppercase.
-
-The logic also has a symbol $\bot$, which we interpret as the $\mathrm{PA}$ sentence $0=1$.
+The logic has a symbol $\bot$, which we interpret as the $\mathrm{PA}$ sentence $0=1$.
 Our modal analogue of consistency is the claim that $\bot$ has no proof: $\lnot\Box\bot$.
 
 ## A modal logic analogue of the first incompleteness theorem
@@ -64,10 +63,14 @@ And also (since the conclusion is equivalent):
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box G}
 ```
 
-That appears to say that, if $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
+If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
-You know we have the first premise in $\mathrm{PA}$ because we can construct the Gödel sentence.
-We also have the second, because any $\mathrm{PA}$ theorem can be wrapped in a provability predicate like that.
+We have two ways of reading these.
+One is as a conditional in $\mathrm{K4}$, in which we view $G$ as an elementary symbol.
+But the other is as a conditional in $\mathrm{PA}$, concerning a sentence $G$, with some complicated internal structure.
+
+In $\mathrm{PA}$, this conditional take us from theorems we have for the Gödel sentence to its truth and unprovability (assuming consistency).
+We have not just the first but the second premise in $\mathrm{PA}$, because any $\mathrm{PA}$ theorem can be wrapped in a provability predicate like that.
 If it’s a theorem, then it has a proof, and we can Gödel code that proof.
 This is also one of [the standard conditions for a provability predicate mentioned earlier](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions).
 
@@ -92,11 +95,7 @@ We want just
 \frac{\begin{gathered}\lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
 ```
 
-And in fact, in $\mathrm{PA}$ we have:
-
-```math
-\mathrm{PA}\vdash \lnot\mathrm{Prov}(\ulcorner 0=1 \urcorner) \to \lnot\mathrm{Prov}\bigl(\ulcorner \lnot\mathrm{Prov}(\ulcorner 0=1 \urcorner) \urcorner\bigr)
-```
+And that conditional is in fact a $\mathrm{PA}$ theorem.
 
 So $\mathrm{K4}$ cannot prove all the metamathematical statements we want.
 In the next post, I’ll explain how to augment it to get the system $\mathrm{GL}$, synonymous with provability logic.
