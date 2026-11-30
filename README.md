@@ -21,30 +21,28 @@ My post will show you which metamathematical arguments can be formalized in moda
 ## Provability and possibility
 
 We’ll write the provability predicate of $\mathrm{PA}$ as a box: $\Box P$ means $\mathrm{Prov}{\ulcorner A \urcorner}$.
-Modal logic provides the rules for the behavior of this box.
-
-Actually, there are different modal logics with different axioms.
-To start, we take [the Löb conditions for a provability predicate](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions) into modal logic.
-The resulting modal logic is called $\mathrm{K4}$.
-
-$\mathrm{K4}$ is not the system people call “provability logic”, and we’ll see later what it’s missing.
-But it’s enough for formal versions of both of Gödel’s incompleteness theorems, so let’s see that first.
 
 ## The Gödel sentence and consistency as sentences of modal logic
 
 The Gödel sentence will appear in modal logic as a sentence equivalent to its own unprovability:
 
 ```math
-\gamma \leftrightarrow \lnot\Box\gamma
+G \leftrightarrow \lnot\Box G
 ```
 
-$\gamma$ is just an elementary symbol of the logic, a “sentence letter” as some say.
+$G$ is just an elementary symbol of the logic, a “sentence letter” as some say.
 I’ll be putting sentence letters in lowercase, whereas arbitrary sentences are uppercase.
 
-The logic also has a symbol $\bot$ representing falsehood, equivalent to propositional contradictions like $p \land \lnot p$.
+The logic also has a symbol $\bot$, which we interpret as the $\mathrm{PA}$ sentence $0=1$.
 Our modal analogue of consistency is the claim that $\bot$ has no proof: $\lnot\Box\bot$.
 
 ## A modal logic analogue of the first incompleteness theorem
+
+So far what we have is just a notation.
+Modal logic provides the rules for the behavior of this box.
+Or rather, there are different modal logics with different axioms.
+Our axioms are all [the Löb conditions for a provability predicate](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions).
+The resulting modal logic is called $\mathrm{K4}$.
 
 I’ll write premises above a line and conclusions below it:
 
@@ -54,73 +52,24 @@ I’ll write premises above a line and conclusions below it:
 
 This means $\mathrm{K4}\vdash (P_1 \land P_2) \to C$.
 
-Another abbreviation: $\boxdot A$ means $A \land \Box A$.
-
 A modal logic analogue of the first incompleteness theorem:
 
 ```math
-\frac{\begin{gathered}\boxdot(\gamma \leftrightarrow \lnot\Box\gamma) \\ \lnot\Box\bot\end{gathered}}{\gamma}
+\frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{G}
 ```
-
-This is in fact a theorem of $\mathrm{K4}$.
 
 And also (since the conclusion is equivalent):
 
 ```math
-\frac{\begin{gathered}\boxdot(\gamma \leftrightarrow \lnot\Box\gamma) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\gamma}
+\frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box G}
 ```
 
-That appears to say that, if $\gamma$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
+That appears to say that, if $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
-## What we want is a $\mathrm{PA}$ theorem
-
-So far all we have are theorems of modal logic onto which we can project metamathematical interpretations.
-
-But the power of our modal logic is its *arithmetic soundness*: that the theorems can be translated to $\mathrm{PA}$ theorems.
-
-But before getting into how that works, let’s start with what $\mathrm{PA}$ theorems we might like to have.
-
-We already have, for the sentence $G$ constructed according to Gödel’s recipe:
-
-```math
-\mathrm{PA}\vdash G \leftrightarrow \lnot\mathrm{Prov}(\ulcorner G \urcorner)
-```
-
-One thing we want to say is that $\mathrm{PA}$, augmented with the assumption of its own consistency, does in fact prove $G$:
-
-```math
-\mathrm{PA}\vdash \lnot\mathrm{Prov}(\ulcorner 0=1 \urcorner) \to G
-```
-
-## From $\mathrm{K4}$ to $\mathrm{PA}$
-
-We’re going to interpret our sentences of modal logic.
-That has a technical meaning: we’ll replace each sentence letter with a sentence of $\mathrm{PA}$, translate boxes to provability predicates, and translate all instances of $\bot$ to $0=1$.
-The arithmetic soundness of $\mathrm{K4}$ means that when you interpret a $\mathrm{K4}$ theorem, the result is a $\mathrm{PA}$ theorem, regardless of which $\mathrm{PA}$ sentences you replaced the sentence letters with.
-
-Interpreting our $\mathrm{K4}$ formalization of Gödel’s first incompleteness theorem, replacing the sentence letter $\gamma$ with the complicated $\mathrm{PA}$ sentence $G$:
-
-```math
-\mathrm{PA}\vdash ((G \leftrightarrow \lnot\mathrm{Prov}(\ulcorner G \urcorner)) \land \mathrm{Prov}(\ulcorner G \leftrightarrow \lnot\mathrm{Prov}(\ulcorner G \urcorner) \urcorner) \land \lnot\mathrm{Prov}(\ulcorner 0=1 \urcorner)) \to G
-```
-
-On the left side of that implication, we see one thing that we have in $\mathrm{PA}$, that $G \leftrightarrow \lnot\mathrm{Prov}(\ulcorner G \urcorner)$.
-
-In fact, we also have the next term:
-
-```math
-\mathrm{PA}\vdash \mathrm{Prov}\bigl(\ulcorner G \leftrightarrow \lnot\mathrm{Prov}(\ulcorner G \urcorner) \urcorner\bigr)
-```
-
-Any $\mathrm{PA}$ theorem can be wrapped in a provability predicate like this.
+You know we have the first premise in $\mathrm{PA}$ because we can construct the Gödel sentence.
+We also have the second, because any $\mathrm{PA}$ theorem can be wrapped in a provability predicate like that.
 If it’s a theorem, then it has a proof, and we can Gödel code that proof.
 This is also one of [the standard conditions for a provability predicate mentioned earlier](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions).
-
-Since we have this implication by arithmetic soundness of $\mathrm{K4}$, and we have those first two terms of the antecedent, then we have what we wanted in $\mathrm{PA}$, to repeat:
-
-```math
-\mathrm{PA}\vdash \lnot\mathrm{Prov}(\ulcorner 0=1 \urcorner) \to G
-```
 
 ## The second incompleteness theorem
 
@@ -129,7 +78,7 @@ But here’s something that I got for the first time as a modal logic argument.
 In $\mathrm{K4}$:
 
 ```math
-\frac{\begin{gathered}\boxdot(\gamma \leftrightarrow \lnot\Box\gamma) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
+\frac{\begin{gathered}\boxdot(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
 ```
 
 Proving this in $\mathrm{K4}$ was my first real experience of the power of modal logic, as a system for tracking quotation levels on paper, instead of in my head.
