@@ -92,21 +92,23 @@ The second incompleteness theorem says that if the system is consistent, then it
 
 As for the proof, [Wikipedia for example](https://en.wikipedia.org/w/index.php?title=G%C3%B6del%27s_incompleteness_theorems&oldid=1386557566) says you prove it by “formalizing the proof of the first incompleteness theorem within the system” itself.
 
-Proving the second incompleteness theorem in $\mathrm{K4}$ was my first real experience of the power of modal logic, as a system for tracking quotation levels on paper, instead of in my head.
+Well, to be honest, sometimes when I try tracking quotation levels like that in my head, I get lost.
+Proving the second incompleteness theorem in $\mathrm{K4}$ was my first real experience of the power of modal logic as a system for tracking quotation levels on paper.
 
-I tried to tell this to Scott Aaronson, and he said something like the Wikipedia article, except starting with “it’s just the observation that…”
+When I told Scott Aaronson that I’ve only done the second incompleteness theorem as a modal logic argument, he said something like the Wikipedia article, except starting with “it’s just the observation that…”
 An observation!
 
-Well, either because he provoked me to think about it harder, or because he explained it better, the truth of the second incompleteness theorem was revealed to me in a flash of insight.
+Well, either because he provoked me to think about it harder, or because he explained it better, all was illuminated by a flash of insight.
 But what I love about modal logic is that it works even when I’m not thinking hard and talking to a great professor.
-I put in the conditional I want to prove, follow the steps, and the quotation levels come out clearly numbered on paper.
+I put in the conditional I want to prove, I follow the steps, and the quotation levels come out clearly numbered on paper.
+Like dividing integers, this turns out to be one of those things that doesn’t require a flash of insight.
 
-I won’t show you that, but I’ll show you the conditional we put in.
+Again, I don’t think I can get you doing the decision procedure yourself, but I’ll show you the conditional we plug in.
 
-As a premise, consistency.
-As a conclusion, the unprovability of consistency.
+As a premise, consistency: $\lnot \Box \bot$.
+As a conclusion, the unprovability of consistency, which is consistency with a $\lnot \Box$ in front of it: $\lnot \Box \lnot \Box \bot$.
 
-And, as another premise, the same one we used before, about the Gödel sentence.
+And also, the same premises we used about the Gödel sentence.
 
 ```math
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
