@@ -20,9 +20,9 @@ I’ll show you which metamathematical arguments can be formalized in modal logi
 
 ## The Gödel sentence and consistency as sentences of modal logic
 
-Before we can turn the crank on the decision procedure, we need to see what metamathematical statemetns look like in modal logic.
+Before we can turn the crank on the decision procedure, we need to see what metamathematical statements look like in modal logic.
 
-We’ll write the provability predicate of $\mathrm{PA}$ as a box: $\Box P$ means $\mathrm{Prov}{\ulcorner A \urcorner}$.
+We’ll write the provability predicate of $\mathrm{PA}$ as a box: $\Box P$ means $\mathrm{Prov}(\ulcorner P \urcorner)$.
 
 The Gödel sentence will appear in modal logic as a sentence equivalent to its own unprovability:
 
@@ -63,7 +63,11 @@ A modal logic analogue of the first incompleteness theorem:
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{G}
 ```
 
-We can also conclude $\lnot\Box G$, since it's equivalent.
+And also (since the conclusion is equivalent):
+
+```math
+\frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box G}
+```
 
 If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
@@ -88,9 +92,6 @@ In $\mathrm{K4}$:
 ```math
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
 ```
-
-As a premise, consistency.
-As a conclusion, the unprovability of consistency.
 
 Proving this in $\mathrm{K4}$ was my first real experience of the power of modal logic, as a system for tracking quotation levels on paper, instead of in my head.
 
