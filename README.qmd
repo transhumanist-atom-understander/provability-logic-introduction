@@ -94,18 +94,11 @@ But Gödel's second incompleteness theorem, I have to confess I never understood
 
 The second incompleteness theorem says that if the system is consistent, then it cannot prove its consistency.
 
-As for the proof, [Wikipedia for example](https://en.wikipedia.org/w/index.php?title=G%C3%B6del%27s_incompleteness_theorems&oldid=1386557566) says you prove it by "formalizing the proof of the first incompleteness theorem within the system" itself.
-
-Well, to be honest, sometimes when I try tracking quotation levels like that in my head, I get lost.
-Proving the second incompleteness theorem in $\KF$ was my first real experience of the power of modal logic as a system for tracking quotation levels on paper.
-
-When I told Scott Aaronson that I'd only done the second incompleteness theorem as a modal logic argument, he said something like the Wikipedia article, except starting with "it's just the observation that..."
-An observation!
+When I told Scott Aaronson that I'd only done the second incompleteness theorem as a modal logic argument, he explained the proof beginning "it's just the observation that..."
+This proof I had never understood was "an observation"?
 
 Well, either because he provoked me to think about it harder, or because he explained it better, all was illuminated in a flash of insight.
 But what I love about modal logic is that it works even when I'm not thinking hard and talking to a great professor.
-
-I put in the conditional I want to prove, I follow the steps of the decision procedure, and the quotation levels come out clearly numbered on paper.
 Like dividing integers, this turns out to be one of those things that doesn't require a flash of insight.
 
 Again, I don't think I can get you doing the decision procedure yourself, but I'll show you the conditional we plug in.
