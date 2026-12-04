@@ -2,6 +2,7 @@
 format:
   gfm:
     wrap: preserve
+from: markdown-smart
 filters:
   - gfm-math.lua
 ---
