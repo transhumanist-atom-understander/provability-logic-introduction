@@ -89,6 +89,9 @@ In $\mathrm{K4}$:
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
 ```
 
+As a premise, consistency.
+As a conclusion, the unprovability of consistency.
+
 Proving this in $\mathrm{K4}$ was my first real experience of the power of modal logic, as a system for tracking quotation levels on paper, instead of in my head.
 
 ## What’s missing from $\mathrm{K4}$
