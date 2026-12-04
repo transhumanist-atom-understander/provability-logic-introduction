@@ -76,7 +76,7 @@ We can also conclude $\lnot\Box G$, since it's equivalent.
 
 If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
-We have two ways of reading these.
+We have two ways of reading this argument
 One is as a conditional in $\KF$, in which we view $G$ as an elementary symbol of the logical language.
 But the other is as a conditional in $\PA$, concerning a sentence $G$, with some complicated internal structure.
 
