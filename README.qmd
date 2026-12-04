@@ -60,7 +60,7 @@ We'll also need another premise: the consistency of arithmetic.
 The modal logic has a symbol $\bot$, which we interpret as the $\PA$ sentence $0=1$.
 Consistency is the claim that $\bot$ has no proof: $\lnot\Box\bot$.
 
-To indicate an argument in modal logic, I'll write premises above the line and the conclusion below, like so:
+To indicate an argument in modal logic, I'll write premises above the line and the conclusion below, as so:
 
 $$\rul{P_1\\P_2}{C}$$
 
@@ -75,7 +75,7 @@ We can also conclude $\lnot\Box G$, since it's equivalent.
 If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
 We have two ways of reading these.
-One is as a conditional in $\KF$, in which we view $G$ as a sentence letter.
+One is as a conditional in $\KF$, in which we view $G$ as an elementary symbol of the logical language.
 But the other is as a conditional in $\PA$, concerning a sentence $G$, with some complicated internal structure.
 
 From one perspective, we have just written out an argument we can make in $\PA$ in modal logic notation.
