@@ -1,7 +1,5 @@
 
 
-# Mechanizing metamathematics with modal logic
-
 I think you can divide the proof of Gödel's incompleteness theorems into the interesting part and the boring part.
 
 The interesting part is the construction of the Gödel sentence in Peano arithmetic.
@@ -37,8 +35,10 @@ But it's enough for the incompleteness theorems, so let's get right to the metam
 For Gödel's first incompleteness theorem, we have to show that the Gödel sentence follows from consistency.
 
 Like I said, we're doing the boring part, so consider the interesting part already accomplished.
-Some complicated $\mathrm{PA}$ sentence $G$ has been constructed, and we have proved in $\mathrm{PA}$ that $G$ is equivalent to $\lnot \Box G$.
-So we have this $\mathrm{PA}$ theorem, which we'll be using as a premise in the modal logic argument:
+We have constructed some complicated $\mathrm{PA}$ sentence $G$.
+$\mathrm{PA}$ proves that $G$ is equivalent to $\lnot \Box G$.
+
+So we have the following $\mathrm{PA}$ theorem, which we'll be using as a premise in the modal logic argument:
 
 $$
 G \leftrightarrow \lnot\Box G
@@ -75,9 +75,9 @@ We can also conclude $\lnot\Box G$, since it's equivalent.
 
 If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
-We have two ways of reading this argument
+We have two ways of reading this argument.
 One is as a conditional in $\mathrm{K4}$, in which we view $G$ as an elementary symbol of the logical language.
-But the other is as a conditional in $\mathrm{PA}$, concerning a sentence $G$, with some complicated internal structure.
+The other is as a conditional in $\mathrm{PA}$, concerning a sentence $G$, with some complicated internal structure.
 
 From one perspective, we have just written out an argument we can make in $\mathrm{PA}$ in modal logic notation.
 But another perspective is that you have prepared input for the $\mathrm{K4}$ decision procedure.
