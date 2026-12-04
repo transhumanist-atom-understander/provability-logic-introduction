@@ -13,29 +13,15 @@ I think logical exercises are fun, but I call this the boring part anyway becaus
 With modal logic, you can make the conceptually boring part completely mechanical.
 There’s a decision procedure for whether a sentence is a theorem, and doing it on paper feels as mindless as long division.
 Don’t imagine step-by-step proof, which has an element of creativity.
-It’s closer in spirit to making a truth table, both because it’s algorithmic, and because it’s based on the semantics of the logic.
+It’s in the same spirit as making a truth table: algorithmic, and based on the semantics of the logic.
 
-I don’t think I can teach you how to do modal logic in a post, but I want to show you what modal logic *can* do.
+I can’t teach you how to do modal logic in a post, but I want to show you what modal logic can do.
 I’ll show you which metamathematical arguments can be formalized in modal logic, and thus mechanized.
-
-## The Gödel sentence and consistency as sentences of modal logic
-
-Before we can turn the crank on the decision procedure, we need to see what metamathematical statements look like in modal logic.
-
-We’ll write the provability predicate of $\mathrm{PA}$ as a box: $\Box P$ means $\mathrm{Prov}(\ulcorner P \urcorner)$.
-
-The Gödel sentence will appear in modal logic as a sentence equivalent to its own unprovability:
-
-```math
-G \leftrightarrow \lnot\Box G
-```
-
-The logic has a symbol $\bot$, which we interpret as the $\mathrm{PA}$ sentence $0=1$.
-Our modal analogue of consistency is the claim that $\bot$ has no proof: $\lnot\Box\bot$.
 
 ## The modal logic axioms for a provability predicate
 
-So far what we have is just a notation.
+We’ll write the provability predicate of $\mathrm{PA}$ as a box: $\Box P$ means $\mathrm{Prov}(\ulcorner P \urcorner)$.
+
 Modal logic provides the rules for the behavior of this box.
 
 Or rather, there are different modal logics with different axioms.
@@ -43,19 +29,40 @@ Our axioms are all [the Löb conditions for a provability predicate](https://en.
 The resulting modal logic is called $\mathrm{K4}$.
 
 $\mathrm{K4}$ is not the system people usually mean by “provability logic”, and by the end of the post you’ll see why we want to add more axioms.
-But it’s enough for the incompleteness theorems, so let’s stick with it.
+But it’s enough for the incompleteness theorems, so let’s get right to the metamathematics.
 
 ## A modal logic analogue of the first incompleteness theorem
 
-Next let’s start seeing what metamathematical arguments can be formalized in $\mathrm{K4}$.
+For Gödel’s first incompleteness theorem, we have to show that the Gödel sentence follows from consistency.
 
-I’ll write premises above a line and conclusions below it:
+Like I said, we’re doing the boring part, so consider the interesting part already accomplished.
+Some complicated $\mathrm{PA}$ sentence $G$ has been constructed, and we have proved in $\mathrm{PA}$ that $G$ is equivalent to $\lnot \Box G$.
+So we have this $\mathrm{PA}$ theorem, which we’ll be using as a premise in the modal logic argument:
+
+```math
+G \leftrightarrow \lnot\Box G
+```
+
+For the modal logic machinery to work also need a second premise:
+
+```math
+\Box(G \leftrightarrow \lnot\Box G)
+```
+
+This is also a $\mathrm{PA}$ theorem, because any $\mathrm{PA}$ theorem can be wrapped in a provability predicate like that.
+If it’s a theorem, then it has a proof, and we can Gödel code that proof, satisfying the existential in our provability predicate.
+
+We’ll also need another premise: the consistency of arithmetic.
+The modal logic has a symbol $\bot$, which we interpret as the $\mathrm{PA}$ sentence $0=1$.
+Consistency is the claim that $\bot$ has no proof: $\lnot\Box\bot$.
+
+To indicate an argument in modal logic, I’ll write premises above the line and the conclusion below, as so:
 
 ```math
 \frac{\begin{gathered}P_1\\P_2\end{gathered}}{C}
 ```
 
-This means $\mathrm{K4}\vdash (P_1 \land P_2) \to C$.
+This means that $(P_1 \land P_2) \to C$ is a theorem of $\mathrm{K4}$.
 
 A modal logic analogue of the first incompleteness theorem:
 
@@ -71,42 +78,58 @@ We have two ways of reading these.
 One is as a conditional in $\mathrm{K4}$, in which we view $G$ as an elementary symbol.
 But the other is as a conditional in $\mathrm{PA}$, concerning a sentence $G$, with some complicated internal structure.
 
-In $\mathrm{PA}$, we have as theorems not just the first but the second premise, because any $\mathrm{PA}$ theorem can be wrapped in a provability predicate like that.
-If it’s a theorem, then it has a proof, and we can Gödel code that proof.
-This is also one of [the standard conditions for a provability predicate mentioned earlier](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions).
-
 From one perspective, we have just written out an argument we can make in $\mathrm{PA}$ in modal logic notation.
 But another perspective is that you have prepared input for the $\mathrm{K4}$ decision procedure.
-You can think of that as a computer program, although this example is easy by hand.
+You plug that conditional in, and turn the crank either by hand or with a computer program, and verify it’s a theorem.
 
 ## The second incompleteness theorem
 
 We certainly don’t need modal logic to understand why the Gödel sentence is (assuming consistency) true and unprovable.
-But here’s something that I got for the first time as a modal logic argument.
-In $\mathrm{K4}$:
 
-```math
-\frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
-```
+But Gödel’s second incompleteness theorem, I have to confess I never understood how to prove it before learning modal logic.
+
+The second incompleteness theorem says that if the system is consistent, then it cannot prove its consistency.
+
+As for the proof, [Wikipedia for example](https://en.wikipedia.org/w/index.php?title=G%C3%B6del%27s_incompleteness_theorems&oldid=1386557566) says you prove it by “formalizing the proof of the first incompleteness theorem within the system” itself.
+
+Proving the second incompleteness theorem in $\mathrm{K4}$ was my first real experience of the power of modal logic, as a system for tracking quotation levels on paper, instead of in my head.
+
+I tried to tell this to Scott Aaronson, and he said something like the Wikipedia article, except starting with “it’s just the observation that…”
+An observation!
+
+Well, either because he provoked me to think about it harder, or because he explained it better, the truth of the second incompleteness theorem was revealed to me in a flash of insight.
+But what I love about modal logic is that it works even when I’m not thinking hard and talking to a great professor.
+I put in the conditional I want to prove, follow the steps, and the quotation levels come out clearly numbered on paper.
+
+I won’t show you that, but I’ll show you the conditional we put in.
 
 As a premise, consistency.
 As a conclusion, the unprovability of consistency.
 
-Proving this in $\mathrm{K4}$ was my first real experience of the power of modal logic, as a system for tracking quotation levels on paper, instead of in my head.
+And, as another premise, the same one we used before, about the Gödel sentence.
+
+```math
+\frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
+```
 
 ## What’s missing from $\mathrm{K4}$
 
 But this argument is weird, right?
 Why does the Gödel sentence have to appear in the premises if it’s not part of the conclusion?
 
-We want just
+Really, what we want is just:
 
 ```math
 \frac{\begin{gathered}\lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
 ```
 
-And that conditional is in fact a $\mathrm{PA}$ theorem.
+That conditional is a $\mathrm{PA}$ theorem, but not a $\mathrm{K4}$ theorem.
+So we cannot prove everything we want in $\mathrm{PA}$ using $\mathrm{K4}$.
 
-So $\mathrm{K4}$ cannot prove all the metamathematical statements we want.
-In the next post, I’ll explain how to augment it to get the system $\mathrm{GL}$.
-We’ll see that $\mathrm{GL}$ is in a sense the final answer for the logic of the provability predicate, but we’ll also see what metamathematical arguments are still beyond it.
+To prove that, you need another modal logic system, called $\mathrm{GL}$.
+In the next post, I’ll explain what we have to add to $\mathrm{K4}$ to get $\mathrm{GL}$, and explain how it is, in a sense, the final answer for the logic of the provability predicate.
+
+But even $\mathrm{GL}$ is not the final answer for mechanizing incompleteness theorems.
+We actually haven’t shown real incompleteness.
+We’ve only shown that $G$ is unprovable, but have not shown that its negation is unprovable.
+We want to prove that there’s a sentence that is neither provable nor refutable, and that will take us beyond $\mathrm{GL}$.
