@@ -26,15 +26,15 @@ It's in the same spirit as making a truth table: algorithmic, and based on the s
 I can't teach you how to do modal logic in a post, but I want to show you what modal logic can do.
 I'll show you which metamathematical arguments can be formalized in modal logic, and thus mechanized.
 
-## The modal logic axioms for a provability predicate
+## The modal logic for a provability predicate
 
 We'll write the provability predicate of $\PA$ as a box: $\Box P$ means $\Prov(\gn{P})$.
 
 Modal logic provides the rules for the behavior of this box.
 
 Or rather, there are different modal logics with different axioms.
-Our axioms are all [the Löb conditions for a provability predicate](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions).
-The resulting modal logic is called $\KF$.
+We can start with [the Löb conditions for a provability predicate](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Bernays%E2%80%93L%C3%B6b_provability_conditions#The_conditions).
+These conditions correspond exactly to the rules of a modal logic called $\KF$.
 
 $\KF$ is not the system people usually mean by "provability logic", and by the end of the post you'll see why we want to add more axioms.
 But it's enough for the incompleteness theorems, so let's get right to the metamathematics.
@@ -85,6 +85,8 @@ You plug that conditional in, and turn the crank either by hand or with a comput
 ## The second incompleteness theorem
 
 We certainly don't need modal logic to understand why the Gödel sentence is (assuming consistency) true and unprovable.
+It says "I am unprovable", which would be a contradiction if it were provable.
+So it's not, which is precisely what it says.
 
 But Gödel's second incompleteness theorem, I have to confess I never understood how to prove it before learning modal logic.
 
@@ -98,9 +100,10 @@ Proving the second incompleteness theorem in $\KF$ was my first real experience 
 When I told Scott Aaronson that I've only done the second incompleteness theorem as a modal logic argument, he said something like the Wikipedia article, except starting with "it's just the observation that..."
 An observation!
 
-Well, either because he provoked me to think about it harder, or because he explained it better, all was illuminated by a flash of insight.
+Well, either because he provoked me to think about it harder, or because he explained it better, all was illuminated in a flash of insight.
 But what I love about modal logic is that it works even when I'm not thinking hard and talking to a great professor.
-I put in the conditional I want to prove, I follow the steps, and the quotation levels come out clearly numbered on paper.
+
+I put in the conditional I want to prove, I follow the steps of the decision procedure, and the quotation levels come out clearly numbered on paper.
 Like dividing integers, this turns out to be one of those things that doesn't require a flash of insight.
 
 Again, I don't think I can get you doing the decision procedure yourself, but I'll show you the conditional we plug in.
