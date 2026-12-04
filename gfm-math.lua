@@ -1,6 +1,8 @@
--- GitHub applies Markdown backslash escapes inside $$...$$, so \\ arrives
--- as \ and multi-line math breaks. A ```math block is left verbatim, so
--- display math is written as one, splitting any paragraph around it.
+-- Display math is written as $$ on its own lines around the formula, the form
+-- LessWrong's Markdown editor accepts. Each one becomes its own block,
+-- splitting any paragraph around it. The formula is written verbatim, so
+-- \\ stays \\ (GitHub, which applies backslash escapes inside $$...$$, will
+-- show multi-line formulas wrongly; LessWrong is the target).
 function Para(el)
   local blocks, inlines = {}, {}
   local function flush()
@@ -17,7 +19,7 @@ function Para(el)
     if x.t == 'Math' and x.mathtype == 'DisplayMath' then
       flush()
       local text = x.text:gsub('^%s+', ''):gsub('%s+$', '')
-      table.insert(blocks, pandoc.RawBlock('markdown', '```math\n' .. text .. '\n```'))
+      table.insert(blocks, pandoc.RawBlock('markdown', '$$\n' .. text .. '\n$$'))
     elseif not (#inlines == 0 and (x.t == 'SoftBreak' or x.t == 'Space')) then
       table.insert(inlines, x)
     end
