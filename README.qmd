@@ -88,7 +88,7 @@ You can think of that as a computer program, although this example is easy by ha
 We certainly don't need modal logic to understand why the Gödel sentence is (assuming consistency) true and unprovable.
 But here's something that I got for the first time as a modal logic argument.
 In $\KF$:
-$$ \rul{\boxdot(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
+$$ \rul{G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
 
 Proving this in $\KF$ was my first real experience of the power of modal logic, as a system for tracking quotation levels on paper, instead of in my head.
 
