@@ -63,11 +63,7 @@ A modal logic analogue of the first incompleteness theorem:
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{G}
 ```
 
-And also (since the conclusion is equivalent):
-
-```math
-\frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box G}
-```
+We can also conclude $\lnot\Box G$, since it’s equivalent.
 
 If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
@@ -92,6 +88,9 @@ In $\mathrm{K4}$:
 ```math
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
 ```
+
+As a premise, consistency.
+As a conclusion, the unprovability of consistency.
 
 Proving this in $\mathrm{K4}$ was my first real experience of the power of modal logic, as a system for tracking quotation levels on paper, instead of in my head.
 
