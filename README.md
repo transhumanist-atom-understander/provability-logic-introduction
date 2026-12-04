@@ -14,6 +14,7 @@ With modal logic, you can make the conceptually boring part completely mechanica
 There's a decision procedure for whether a sentence is a theorem, and doing it on paper feels as mindless as long division.
 Don't imagine step-by-step proof, which has an element of creativity.
 It's in the same spirit as making a truth table: algorithmic, and based on the semantics of the logic.
+For a more concrete image, you can see [my previous post on tableaux](https://www.lesswrong.com/posts/7jEAhhDJYpiufih9G/how-to-read-tableaux-a-formal-system-for-modal-logic-with#Where_I_m_going_with_this).
 
 I can't teach you how to do modal logic in a post, but I want to show you what modal logic can do.
 I'll show you which metamathematical arguments can be formalized in modal logic, and thus mechanized.
