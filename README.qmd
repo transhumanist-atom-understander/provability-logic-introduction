@@ -44,8 +44,10 @@ But it's enough for the incompleteness theorems, so let's get right to the metam
 For Gödel's first incompleteness theorem, we have to show that the Gödel sentence follows from consistency.
 
 Like I said, we're doing the boring part, so consider the interesting part already accomplished.
-Some complicated $\PA$ sentence $G$ has been constructed, and we have proved in $\PA$ that $G$ is equivalent to $\lnot \Box G$.
-So we have this $\PA$ theorem, which we'll be using as a premise in the modal logic argument:
+We have constructed some complicated $\PA$ sentence $G$.
+$\PA$ proves that $G$ is equivalent to $\lnot \Box G$.
+
+So we have the following $\PA$ theorem, which we'll be using as a premise in the modal logic argument:
 
 $$G \leftrightarrow \lnot\Box G$$
 
@@ -74,9 +76,9 @@ We can also conclude $\lnot\Box G$, since it's equivalent.
 
 If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
-We have two ways of reading this argument
+We have two ways of reading this argument.
 One is as a conditional in $\KF$, in which we view $G$ as an elementary symbol of the logical language.
-But the other is as a conditional in $\PA$, concerning a sentence $G$, with some complicated internal structure.
+The other is as a conditional in $\PA$, concerning a sentence $G$, with some complicated internal structure.
 
 From one perspective, we have just written out an argument we can make in $\PA$ in modal logic notation.
 But another perspective is that you have prepared input for the $\KF$ decision procedure.
