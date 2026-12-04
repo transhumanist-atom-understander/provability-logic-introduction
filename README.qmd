@@ -28,9 +28,9 @@ I'll show you which metamathematical arguments can be formalized in modal logic,
 
 ## The Gödel sentence and consistency as sentences of modal logic
 
-Before we can turn the crank on the decision procedure, we need to see what metamathematical statemetns look like in modal logic.
+Before we can turn the crank on the decision procedure, we need to see what metamathematical statements look like in modal logic.
 
-We'll write the provability predicate of $\PA$ as a box: $\Box P$ means $\Prov{\gn{A}}$.
+We'll write the provability predicate of $\PA$ as a box: $\Box P$ means $\Prov(\gn{P})$.
 
 The Gödel sentence will appear in modal logic as a sentence equivalent to its own unprovability:
 
