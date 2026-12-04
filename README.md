@@ -100,7 +100,7 @@ Well, either because he provoked me to think about it harder, or because he expl
 But what I love about modal logic is that it works even when I'm not thinking hard and talking to a great professor.
 Like dividing integers, this turns out to be one of those things that doesn't require a flash of insight.
 
-Again, I don't think I can get you doing the decision procedure yourself, but I'll show you the conditional we plug in.
+Again, I can't teach the decision procedure in this post, but I'll show you the conditional we plug in.
 
 As a premise, consistency: $\lnot \Box \bot$.
 As a conclusion, the unprovability of consistency, which is consistency with a $\lnot \Box$ in front of it: $\lnot \Box \lnot \Box \bot$.
