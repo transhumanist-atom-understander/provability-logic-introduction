@@ -63,11 +63,7 @@ A modal logic analogue of the first incompleteness theorem:
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{G}
 ```
 
-And also (since the conclusion is equivalent):
-
-```math
-\frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box G}
-```
+We can also conclude $\lnot\Box G$, since it's equivalent.
 
 If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
