@@ -9,8 +9,6 @@ filters:
 
 {{< include macros.tex >}}
 
-# Mechanizing metamathematics with modal logic
-
 I think you can divide the proof of Gödel's incompleteness theorems into the interesting part and the boring part.
 
 The interesting part is the construction of the Gödel sentence in Peano arithmetic.
