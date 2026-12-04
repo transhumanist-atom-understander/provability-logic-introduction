@@ -11,7 +11,9 @@ From there, the incompleteness theorems themselves are a logical exercise.
 I think logical exercises are fun, but I call this the boring part anyway because there’s nothing new conceptually.
 
 With modal logic, you can make the conceptually boring part completely mechanical.
-Modal logic has a decision procedure, and doing it on paper feels like doing long division in elementary school.
+There’s a decision procedure for whether a sentence is a theorem, and doing it on paper feels as mindless as long division.
+Don’t imagine step-by-step proof, which has an element of creativity.
+It’s closer in spirit to making a truth table, both because it’s algorithmic, and because it’s based on the semantics of the logic.
 
 I don’t think I can teach you how to do modal logic in a post, but I want to show you what modal logic *can* do.
 I’ll show you which metamathematical arguments can be formalized in modal logic, and thus mechanized.
