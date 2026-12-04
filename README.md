@@ -43,7 +43,7 @@ So we have this $\mathrm{PA}$ theorem, which we’ll be using as a premise in th
 G \leftrightarrow \lnot\Box G
 ```
 
-For the modal logic machinery to work also need a second premise:
+For the modal logic machinery to work, we also need a second premise:
 
 ```math
 \Box(G \leftrightarrow \lnot\Box G)
@@ -56,7 +56,7 @@ We’ll also need another premise: the consistency of arithmetic.
 The modal logic has a symbol $\bot$, which we interpret as the $\mathrm{PA}$ sentence $0=1$.
 Consistency is the claim that $\bot$ has no proof: $\lnot\Box\bot$.
 
-To indicate an argument in modal logic, I’ll write premises above the line and the conclusion below, as so:
+To indicate an argument in modal logic, I’ll write premises above the line and the conclusion below, like so:
 
 ```math
 \frac{\begin{gathered}P_1\\P_2\end{gathered}}{C}
@@ -75,7 +75,7 @@ We can also conclude $\lnot\Box G$, since it’s equivalent.
 If $G$ is a sentence asserting its own unprovability, then, assuming consistency, it is both true and unprovable.
 
 We have two ways of reading these.
-One is as a conditional in $\mathrm{K4}$, in which we view $G$ as an elementary symbol.
+One is as a conditional in $\mathrm{K4}$, in which we view $G$ as a sentence letter.
 But the other is as a conditional in $\mathrm{PA}$, concerning a sentence $G$, with some complicated internal structure.
 
 From one perspective, we have just written out an argument we can make in $\mathrm{PA}$ in modal logic notation.
@@ -97,7 +97,7 @@ As for the proof, [Wikipedia for example](https://en.wikipedia.org/w/index.php?t
 Well, to be honest, sometimes when I try tracking quotation levels like that in my head, I get lost.
 Proving the second incompleteness theorem in $\mathrm{K4}$ was my first real experience of the power of modal logic as a system for tracking quotation levels on paper.
 
-When I told Scott Aaronson that I’ve only done the second incompleteness theorem as a modal logic argument, he said something like the Wikipedia article, except starting with “it’s just the observation that…”
+When I told Scott Aaronson that I’d only done the second incompleteness theorem as a modal logic argument, he said something like the Wikipedia article, except starting with “it’s just the observation that…”
 An observation!
 
 Well, either because he provoked me to think about it harder, or because he explained it better, all was illuminated in a flash of insight.
