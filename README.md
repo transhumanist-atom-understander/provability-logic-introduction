@@ -40,15 +40,15 @@ Like I said, we're doing the boring part, so consider the interesting part alrea
 Some complicated $\mathrm{PA}$ sentence $G$ has been constructed, and we have proved in $\mathrm{PA}$ that $G$ is equivalent to $\lnot \Box G$.
 So we have this $\mathrm{PA}$ theorem, which we'll be using as a premise in the modal logic argument:
 
-```math
+$$
 G \leftrightarrow \lnot\Box G
-```
+$$
 
 For the modal logic machinery to work, we also need a second premise:
 
-```math
+$$
 \Box(G \leftrightarrow \lnot\Box G)
-```
+$$
 
 This is also a $\mathrm{PA}$ theorem, because any $\mathrm{PA}$ theorem can be wrapped in a provability predicate like that.
 If it's a theorem, then it has a proof, and we can Gödel code that proof, satisfying the existential in our provability predicate.
@@ -59,17 +59,17 @@ Consistency is the claim that $\bot$ has no proof: $\lnot\Box\bot$.
 
 To indicate an argument in modal logic, I'll write premises above the line and the conclusion below, as so:
 
-```math
+$$
 \frac{\begin{gathered}P_1\\P_2\end{gathered}}{C}
-```
+$$
 
 This means that $(P_1 \land P_2) \to C$ is a theorem of $\mathrm{K4}$.
 
 A modal logic analogue of the first incompleteness theorem:
 
-```math
+$$
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{G}
-```
+$$
 
 We can also conclude $\lnot\Box G$, since it's equivalent.
 
@@ -114,9 +114,9 @@ As a conclusion, the unprovability of consistency, which is consistency with a $
 
 And also, the same premises we used about the Gödel sentence.
 
-```math
+$$
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box(G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
-```
+$$
 
 ## What's missing from $\mathrm{K4}$
 
@@ -125,9 +125,9 @@ Why does the Gödel sentence have to appear in the premises if it's not part of 
 
 Really, what we want is just:
 
-```math
+$$
 \frac{\begin{gathered}\lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
-```
+$$
 
 That conditional is a $\mathrm{PA}$ theorem, but not a $\mathrm{K4}$ theorem.
 So we cannot prove everything we want in $\mathrm{PA}$ using $\mathrm{K4}$.
