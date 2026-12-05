@@ -24,7 +24,7 @@ $\Prov(x)$: a formula of arithmetic saying that $x$ is the code of a theorem of 
 
 Write $\Box A$ for $\Prov(\gn{A})$.
 
-Possibility is non-disprovability: $\Diamond P$ is $\lnot\Box\lnot P$
+Possibility is non-disprovability: $\Diamond P$ is $\lnot\Box\lnot P$.
 
 ## Properties of the provability predicate
 
@@ -35,7 +35,7 @@ Possibility is non-disprovability: $\Diamond P$ is $\lnot\Box\lnot P$
 \bigskip
 
 - If $\PA \vdash A$ then $\PA \vdash \Prov(\gn{A})$ \
-  Can Godel code the proof
+  Can Gödel code the proof
 - $\PA \vdash  (\Prov(\gn{A}) \land \Prov(\gn{A \to B})) \to \Prov(\gn{B})$ \
   Can do modus ponens in proofs: concatenate the $A$ code with the $A \to B$ code and do modus ponens
 - $\PA \vdash \Prov(\gn{A}) \to \Prov(\gn{\Prov(\gn{A})})$ \
@@ -46,6 +46,7 @@ Possibility is non-disprovability: $\Diamond P$ is $\lnot\Box\lnot P$
 \bigskip
 
 - If $P$ is a tautology then $\KF \vdash P$
+- If $\KF \vdash A$ and $\KF \vdash A \to B$ then $\KF \vdash B$
 - If $\KF \vdash A$ then $\KF \vdash \Box A$
 - $\KF \vdash \Box(A \to B) \to (\Box A \to \Box B)$
 - $\KF \vdash \Box A \to \Box\Box A$
@@ -90,12 +91,12 @@ $$ \rul{\lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
 
 \bigskip
 
-In PA we have:
+In $\PA$ we have:
 $$ \PA \vdash \lnot\Box\bot \to \lnot\Box\lnot\Box\bot $$
 
 \bigskip
 
-K4 cannot prove all the metamathematical statements we want.
+$\KF$ cannot prove all the metamathematical statements we want.
 Next part we'll see what we need to add.
 
 # Provability logic
@@ -109,7 +110,7 @@ Next part we'll see what we need to add.
 
 ## Löb's theorem
 
-In K4, for any sentence $P$:
+In $\KF$, for any sentence $P$:
 
 $$ \rul{\lambda \leftrightarrow (\Box\lambda \to P) \\ \Box\bigl(\lambda \leftrightarrow (\Box\lambda \to P)\bigr) \\ \Box(\Box P \to P)}{\Box P} $$
 
@@ -171,9 +172,9 @@ $\rho$ says: there is a refutation of me before any proof of me.
 ## Rosser's trick
 
 $$
-    \rul{\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho \\ \Box(\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho) \\ \Box\lnot\rho \\ \lnot\Box\bot}{\rho}
+    \rul{\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho \\ \Box(\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho) \\ \Box\lnot\rho \\ \lnot\Box\bot}{\Box\rho}
     \qquad\qquad
-    \rul{\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho \\ \Box(\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho) \\ \lnot\Box\bot \\ \Box\rho}{\lnot\rho}
+    \rul{\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho \\ \Box(\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho) \\ \Box\rho \\ \lnot\Box\bot}{\Box\lnot\rho}
 $$
 
 \bigskip
