@@ -9,7 +9,7 @@ filters:
 
 {{< include macros.tex >}}
 
-# Gödel's second incompleteness theorem in English
+## Gödel's second incompleteness theorem in English
 
 Consider a formal system that can do Peano arithmetic.
 We'll call it $\PA$.
@@ -22,7 +22,7 @@ Using the provability predicate, you can write the claim "there's no proof of 0=
 Gödel's second incompleteness theorem says that if $\PA$ is in fact consistent, then it cannot prove itself consistent.
 This sentence in $\PA$ asserting the consistency of $\PA$ is not provable.
 
-# Gödel's second incompleteness theorem in PA
+## Gödel's second incompleteness theorem in PA
 
 Let $\Prov(x)$ be the provability predicate, so that $\Prov(\gn{P})$ says $P$ is provable.
 
@@ -33,7 +33,7 @@ $$ \rul{\lnot \Prov(\gn{0=1})}{\lnot \Prov(\gn{\lnot \Prov(\gn{0=1})} $$
 $\PA$ does prove this.
 (That is, it proves a material conditional, with the premise above the line as the antecedent, and the conclusion below the line as the consequent.)
 
-# Gödel's second incompleteness theorem in modal logic
+## Gödel's second incompleteness theorem in modal logic
 
 [I previously posted](https://www.lesswrong.com/posts/TGJZ3qkGnke3kTyBq/mechanizing-metamathematics-with-modal-logic) about translating $\PA$ sentences about provability.
 
@@ -53,12 +53,39 @@ $$ \rul{G \leftrightarrow \lnot\Box G \\ \Box( G \leftrightarrow \lnot\Box G) \\
 
 That makes sense, because you do use the Gödel's sentence to prove the incompleteness theorem.
 
-New axiom schema:
+But the way I sold $\KF$ was that it mechanizes metamathematics.
+What's cool about it is it has a decision procedure based on the semantics.
+
+But $\KF$ Doesn't give us a decision procedure for statements about provability in $\PA$.
+We can tell because our statement of Gödel's second theorem in $\PA$ is not a $\KF$ theorem.
+So just translating from $\PA$ to modal logic and running the $\KF$ decision procedure doesn't work.
+
+## Deciding $\PA$ statements about provability
+
+We _can_ decide all statements about $\PA$ in modal logic.
+We do it by adding Löb's theorem as an axiom schema.
+For every sentence $P$, this is an axiom:
 
 $$ \rul{\Box(\Box P \to P)}{\Box P} $$
 
-Solovay: $\GL \vdash A$ if and only if $\PA \vdash A^*$ for every way $*$ of reading
-the sentence letters of $A$ as sentences of arithmetic, $\Box$ as $\Prov$, and $\bot$ as $0=1$.
+Adding those axioms to $\KF$, the resulting modal logic is called $\GL$, for Gödel and Löb.
+
+$\GL$, like $\KF$, is decidable.
+Unlike $\KF$, any statement about provability is a theorem of $\GL$.
+
+We'll have to get more precise about that.
+(Is "the twin prime theorem is provable" a statement about provability?)
+
+## Interpreting $\GL$ as $\PA$
+
+We'll start by getting more precise about interpreting $\GL$ sentences as $\PA$ sentences.
+I think of interpreting as a little find-and-replace script: replace $\bot$ with $0=1$, replace $\Box$ with the provability predicate.
+But we also have to replace "sentence letters", elementary symbols of the modal logic, with $\PA$ sentences.
+For example, the letter $G$ with the complex Gödel statement we constructed in $\PA$.
+
+The usual way to think about an interpretation is not as a program but as a function: an interpretation of a modal logic sentence is a mapping from all the sentence letters to sentences of $\PA$.
+
+A sentence is a theorem of $\GL$ if and only if every interpreation is a theorem of $\PA.
 
 $\GL$ is decidable, so any question about $\PA$ provability that can be written in
 modal logic can be decided.
