@@ -111,7 +111,7 @@ Next part we'll see what we need to add.
 
 In K4, for any sentence $P$:
 
-$$ \rul{\boxdot\bigl(\lambda \leftrightarrow (\Box\lambda \to P)\bigr) \\ \Box(\Box P \to P)}{\Box P} $$
+$$ \rul{\lambda \leftrightarrow (\Box\lambda \to P) \\ \Box\bigl(\lambda \leftrightarrow (\Box\lambda \to P)\bigr) \\ \Box(\Box P \to P)}{\Box P} $$
 
 We want:
 
