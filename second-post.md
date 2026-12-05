@@ -1,6 +1,6 @@
 
 
-# Gödel's second incompleteness theorem in English
+## Gödel's second incompleteness theorem in English
 
 Consider a formal system that can do Peano arithmetic.
 We'll call it $\mathrm{PA}$.
@@ -13,7 +13,7 @@ Using the provability predicate, you can write the claim "there's no proof of 0=
 Gödel's second incompleteness theorem says that if $\mathrm{PA}$ is in fact consistent, then it cannot prove itself consistent.
 This sentence in $\mathrm{PA}$ asserting the consistency of $\mathrm{PA}$ is not provable.
 
-# Gödel's second incompleteness theorem in PA
+## Gödel's second incompleteness theorem in PA
 
 Let $\mathrm{Prov}(x)$ be the provability predicate, so that $\mathrm{Prov}(\ulcorner P \urcorner)$ says $P$ is provable.
 
@@ -26,7 +26,7 @@ $$
 $\mathrm{PA}$ does prove this.
 (That is, it proves a material conditional, with the premise above the line as the antecedent, and the conclusion below the line as the consequent.)
 
-# Gödel's second incompleteness theorem in modal logic
+## Gödel's second incompleteness theorem in modal logic
 
 [I previously posted](https://www.lesswrong.com/posts/TGJZ3qkGnke3kTyBq/mechanizing-metamathematics-with-modal-logic) about translating $\mathrm{PA}$ sentences about provability.
 
@@ -39,23 +39,52 @@ $$
 $$
 
 In my previous post I wrote about $\mathrm{K4}$, a system of modal logic that includes the basic axioms we expect to hold of a provability predicate.
-The second incompleteness theorem, in the form above, was *not* a theorem of $\mathrm{K4}$.
-$\mathrm{K4}$ could prove a version with the Gödel sentence $G$ from the first incompleteness theorem in the premises:
+
+The second incompleteness theorem, in the form above, was *not* a theorem of K4.
+
+What we could prove in K4 was a conditional that includes the Gödel sentence in the premises:
 
 $$
 \frac{\begin{gathered}G \leftrightarrow \lnot\Box G \\ \Box( G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot\end{gathered}}{\lnot\Box\lnot\Box\bot}
 $$
 
-But the version without $G$ is not a $\mathrm{K4}$ theorem.
+That makes sense, because you do use the Gödel's sentence to prove the incompleteness theorem.
 
-New axiom schema:
+But the way I sold $\mathrm{K4}$ was that it mechanizes metamathematics.
+What's cool about it is it has a decision procedure based on the semantics.
+
+But $\mathrm{K4}$ Doesn't give us a decision procedure for statements about provability in $\mathrm{PA}$.
+We can tell because our statement of Gödel's second theorem in $\mathrm{PA}$ is not a $\mathrm{K4}$ theorem.
+So just translating from $\mathrm{PA}$ to modal logic and running the $\mathrm{K4}$ decision procedure doesn't work.
+
+## Deciding $\mathrm{PA}$ statements about provability
+
+We *can* decide all statements about $\mathrm{PA}$ in modal logic.
+We do it by adding Löb's theorem as an axiom schema.
+For every sentence $P$, this is an axiom:
 
 $$
 \frac{\begin{gathered}\Box(\Box P \to P)\end{gathered}}{\Box P}
 $$
 
-Solovay: $\mathrm{GL}\vdash A$ if and only if $\mathrm{PA}\vdash A^*$ for every way $*$ of reading
-the sentence letters of $A$ as sentences of arithmetic, $\Box$ as $\mathrm{Prov}$, and $\bot$ as $0=1$.
+Adding those axioms to $\mathrm{K4}$, the resulting modal logic is called $\mathrm{GL}$, for Gödel and Löb.
+
+$\mathrm{GL}$, like $\mathrm{K4}$, is decidable.
+Unlike $\mathrm{K4}$, any statement about provability is a theorem of $\mathrm{GL}$.
+
+We'll have to get more precise about that.
+(Is "the twin prime theorem is provable" a statement about provability?)
+
+## Interpreting $\mathrm{GL}$ as $\mathrm{PA}$
+
+We'll start by getting more precise about interpreting $\mathrm{GL}$ sentences as $\mathrm{PA}$ sentences.
+I think of interpreting as a little find-and-replace script: replace $\bot$ with $0=1$, replace $\Box$ with the provability predicate.
+But we also have to replace "sentence letters", elementary symbols of the modal logic, with $\mathrm{PA}$ sentences.
+For example, the letter $G$ with the complex Gödel statement we constructed in $\mathrm{PA}$.
+
+The usual way to think about an interpretation is not as a program but as a function: an interpretation of a modal logic sentence is a mapping from all the sentence letters to sentences of $\mathrm{PA}$.
+
+A sentence is a theorem of $\mathrm{GL}$ if and only if every interpreation is a theorem of \$.
 
 $\mathrm{GL}$ is decidable, so any question about $\mathrm{PA}$ provability that can be written in
 modal logic can be decided.
