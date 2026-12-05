@@ -201,7 +201,7 @@ theorem of \(\PA\).
 Write \(\Box A\) for \(\Prov(\gn{A})\).
 
 Possibility is non-disprovability: \(\Diamond P\) is
-\(\lnot\Box\lnot P\)
+\(\lnot\Box\lnot P\).
 \end{frame}
 
 \begin{frame}{Properties of the provability predicate}
@@ -217,7 +217,7 @@ provability conditions}
 \tightlist
 \item
   If \(\PA \vdash A\) then \(\PA \vdash \Prov(\gn{A})\)\\
-  Can Godel code the proof
+  Can Gödel code the proof
 \item
   \(\PA \vdash  (\Prov(\gn{A}) \land \Prov(\gn{A \to B})) \to \Prov(\gn{B})\)\\
   Can do modus ponens in proofs: concatenate the \(A\) code with the
@@ -236,6 +236,8 @@ provability conditions}
 \tightlist
 \item
   If \(P\) is a tautology then \(\KF \vdash P\)
+\item
+  If \(\KF \vdash A\) and \(\KF \vdash A \to B\) then \(\KF \vdash B\)
 \item
   If \(\KF \vdash A\) then \(\KF \vdash \Box A\)
 \item
@@ -284,12 +286,13 @@ We want just \[ \rul{\lnot\Box\bot}{\lnot\Box\lnot\Box\bot} \]
 
 \bigskip
 
-In PA we have: \[ \PA \vdash \lnot\Box\bot \to \lnot\Box\lnot\Box\bot \]
+In \(\PA\) we have:
+\[ \PA \vdash \lnot\Box\bot \to \lnot\Box\lnot\Box\bot \]
 
 \bigskip
 
-K4 cannot prove all the metamathematical statements we want. Next part
-we'll see what we need to add.
+\(\KF\) cannot prove all the metamathematical statements we want. Next
+part we'll see what we need to add.
 \end{frame}
 
 \section{Provability logic}\label{provability-logic}
@@ -302,7 +305,7 @@ we'll see what we need to add.
 
 \begin{frame}{Löb's theorem}
 \protect\phantomsection\label{luxf6bs-theorem}
-In K4, for any sentence \(P\):
+In \(\KF\), for any sentence \(P\):
 
 \[ \rul{\lambda \leftrightarrow (\Box\lambda \to P) \\ \Box\bigl(\lambda \leftrightarrow (\Box\lambda \to P)\bigr) \\ \Box(\Box P \to P)}{\Box P} \]
 
@@ -369,9 +372,9 @@ Is there any statement we can prove both incompletenesses for?
 \begin{frame}{Rosser's trick}
 \protect\phantomsection\label{rossers-trick-1}
 \[
-    \rul{\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho \\ \Box(\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho) \\ \Box\lnot\rho \\ \lnot\Box\bot}{\rho}
+    \rul{\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho \\ \Box(\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho) \\ \Box\lnot\rho \\ \lnot\Box\bot}{\Box\rho}
     \qquad\qquad
-    \rul{\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho \\ \Box(\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho) \\ \lnot\Box\bot \\ \Box\rho}{\lnot\rho}
+    \rul{\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho \\ \Box(\rho \leftrightarrow \Box\lnot\rho \prec \Box\rho) \\ \Box\rho \\ \lnot\Box\bot}{\Box\lnot\rho}
 \]
 
 \bigskip
