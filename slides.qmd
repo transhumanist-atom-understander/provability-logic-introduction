@@ -130,7 +130,7 @@ $$ \GL \vdash \lnot\Box\bot \to \lnot\Box\lnot\Box\bot $$
 ## Completeness
 
 Solovay: $\GL \vdash A$ if and only if $\PA \vdash A^*$ for every way $*$ of reading
-the sentence letters of $A$ as sentences of arithmetic, and $\Box$ as $\Prov$.
+the sentence letters of $A$ as sentences of arithmetic, $\Box$ as $\Prov$, and $\bot$ as $0=1$.
 
 \bigskip
 
