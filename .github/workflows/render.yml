@@ -1,11 +1,12 @@
-name: Render slides.tex and README.md
+name: Render slides.tex and the posts
 
 on:
   push:
     branches: [main]
     paths:
       - slides.qmd
-      - README.qmd
+      - first-post.qmd
+      - second-post.qmd
       - preamble.tex
       - macros.tex
       - gfm-math.lua
@@ -30,16 +31,17 @@ jobs:
       - run: quarto render slides.qmd --to beamer -M output-ext:tex
 
       # Pandoc expands the macros from macros.tex, since GitHub can't.
-      - run: quarto render README.qmd
+      - run: quarto render first-post.qmd
+      - run: quarto render second-post.qmd
 
       - name: Commit the rendered files if they changed
         run: |
-          git add slides.tex README.md
+          git add slides.tex first-post.md second-post.md
           if git diff --cached --quiet; then
-            echo "slides.tex and README.md unchanged"
+            echo "slides.tex and the posts unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Render slides.tex and README.md"
+          git commit -m "Render slides.tex and the posts"
           git push

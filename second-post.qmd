@@ -1,0 +1,12 @@
+---
+format:
+  gfm:
+    wrap: preserve
+from: markdown-smart
+filters:
+  - gfm-math.lua
+---
+
+{{< include macros.tex >}}
+
+This is the second post.
