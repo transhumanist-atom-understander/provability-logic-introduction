@@ -141,21 +141,6 @@ the sentence letters of $A$ as sentences of arithmetic, and $\Box$ as $\Prov$.
 $\GL$ is decidable, so any question about $\PA$ provability that can be written in
 modal logic can be decided.
 
-## A provability logic REPL {.fragile}
-
-`decide-provability`: tableaux for $\GL$ in Lean, and
-`rtableau`, a Python wrapper of it.
-
-\bigskip
-
-```{=latex}
-{\small\begin{alltt}
-with Decider(path) as d:
-        d.closed(d.tableau("\(\Box(\Box\)p \(\to\) p) \(\to\) \(\Box\)p"))  \# True
-        d.closed(d.tableau("\(\Box\)p \(\to\) p"))  \# False
-\end{alltt}}
-```
-
 # Rosser's trick
 
 ##
