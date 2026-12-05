@@ -45,14 +45,17 @@ $$ \rul{\lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
 
 In my previous post I wrote about $\KF$, a system of modal logic that includes the basic axioms we expect to hold of a provability predicate.
 The second incompleteness theorem, in the form above, was _not_ a theorem of K4.
-K4 could prove a se
+
+What we could prove in K4 was a conditional that includes the Gödel sentence in the premises:
 
 $$ \rul{ G \leftrightarrow \lnot\Box G \\ \Box( G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
 
+That makes sense, because you do use the Gödel's sentence to prove the incompleteness theorem.
 
-But it's not a K4 theorem.
+
 
 New axiom schema:
+
 $$ \rul{\Box(\Box P \to P)}{\Box P} $$
 
 Solovay: $\GL \vdash A$ if and only if $\PA \vdash A^*$ for every way $*$ of reading
