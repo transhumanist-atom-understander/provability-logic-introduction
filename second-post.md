@@ -89,7 +89,7 @@ A sentence is a theorem of $\mathrm{GL}$ if and only if, under every interpretat
 It's no surprise that a $\mathrm{GL}$ theorem, when interpreted, is a $\mathrm{PA}$ theorem.
 I've been assuming this property, "arithmetic soundness", without stating it.
 
-The profound theorem is "arithmetic completeness": that any modal logic sentence true under any interpretation is a $\mathrm{GL}$ theorem.
+The profound theorem is "arithmetic completeness": that any modal logic sentence that is a $\mathrm{PA}$ theorem under every interpretation is a $\mathrm{GL}$ theorem.
 For example, Gödel's second incompleteness theorem is a simple case, with no sentence letters to interpret.
 When translated to $\mathrm{PA}$, it's a $\mathrm{PA}$ theorem, so it's a $\mathrm{GL}$ theorem.
 
