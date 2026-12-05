@@ -9,4 +9,53 @@ filters:
 
 {{< include macros.tex >}}
 
-This is the second post.
+# Gödel's second incompleteness theorem in English
+
+Consider a formal system that can do Peano arithmetic.
+We'll call it $\PA$.
+
+$\PPA$ has a predicate representing provability in $\PA$.
+
+It also has a statement representing its own consistency.
+Using the provability predicate, you can write the claim "there's no proof of 0=1".
+
+Gödel's second incompleteness theorem says that if $\PA$ is in fact consistent, then it cannot prove itself consistent.
+This sentence in $\PA$ asserting the consistency of $\PA$ is not provable.
+
+# Gödel's second incompleteness theorem in PA
+
+Let $\Prov{\gn{P}}$ be the provability predicate.
+
+The second incompleteness theorem, expressed as a $\PA$ theorem:
+
+$$ \rul{\lnot \Prov{\gn{0=1}}}{\lnot \Prov{\lnot \Prov{0=1}}} $$
+
+$\PA$ does prove this.
+(That is, it proves a material conditional, with the premise above the line as the antecedent, and the conclusion below the line as the consequent.)
+
+# Gödel's second incompleteness theorem in modal logic
+
+[I previously posted](https://www.lesswrong.com/posts/TGJZ3qkGnke3kTyBq/mechanizing-metamathematics-with-modal-logic) about translating $\PA$ sentences about provability.
+
+We start by translating notation: $\Box P$ is $\Prov{\gn{P}}$, $\bot$ is $0=1$.
+
+The second incompleteness theorem, then, is
+
+$$ \rul{\lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
+
+In my previous post I wrote about $\KF$, a system of modal logic that includes the basic axioms we expect to hold of a provability predicate.
+The second incompleteness theorem, in the form above, was _not_ a theorem of K4.
+K4 could prove a se
+
+$$ \rul{ G \leftrightarrow \lnot\Box G \\ \Box( G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
+
+
+But it's not a K4 theorem.
+
+New axiom schema:
+$$ \rul{\Box(\Box P \to P)}{\Box P} $$
+
+Solovay: $\GL \vdash A$ if and only if $\PA \vdash A^*$ for every way $*$ of reading
+
+$\GL$ is decidable, so any question about $\PA$ provability that can be written in
+modal logic can be decided.
