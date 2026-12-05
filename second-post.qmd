@@ -30,12 +30,12 @@ The second incompleteness theorem, expressed as a $\PA$ theorem:
 
 $$ \rul{\lnot \Prov(\gn{0=1})}{\lnot \Prov(\gn{\lnot \Prov(\gn{0=1})})} $$
 
-$\PA$ does prove this.
+$\PA$ does prove this theorem.
 (That is, it proves a material conditional, with the premise above the line as the antecedent, and the conclusion below the line as the consequent.)
 
 ## Gödel's second incompleteness theorem in modal logic
 
-[I previously posted](https://www.lesswrong.com/posts/TGJZ3qkGnke3kTyBq/mechanizing-metamathematics-with-modal-logic) about translating $\PA$ sentences about provability.
+[I previously posted](https://www.lesswrong.com/posts/TGJZ3qkGnke3kTyBq/mechanizing-metamathematics-with-modal-logic) about translating $\PA$ sentences about provability to modal logic.
 
 We start by translating notation: $\Box P$ is $\Prov(\gn{P})$, $\bot$ is $0=1$.
 
@@ -62,7 +62,7 @@ So just translating from $\PA$ to modal logic and running the $\KF$ decision pro
 
 ## Deciding $\PA$ statements about provability
 
-We _can_ decide statements about provability in $\PA$ with modal logic.
+We _can_ decide $\PA$ sentences about provability in $\PA$ by using modal logic.
 We do it by adding Löb's theorem as an axiom schema.
 For every sentence $P$, this is an axiom:
 
@@ -81,7 +81,7 @@ We'll have to get more precise about that.
 We'll start by getting more precise about interpreting $\GL$ sentences as $\PA$ sentences.
 I think of interpreting as a little find-and-replace script: replace $\bot$ with $0=1$, replace each $\Box A$ with $\Prov(\gn{A})$.
 But we also have to replace "sentence letters", elementary symbols of the modal logic, with $\PA$ sentences.
-For example, the letter $G$ with the complex Gödel statement we constructed in $\PA$.
+For example, we replace the letter $G$ with the complex Gödel sentence we constructed in $\PA$.
 
 The usual way to think about an interpretation is not as a program but as a function: an interpretation of a modal logic sentence is a mapping from all the sentence letters to sentences of $\PA$.
 
@@ -90,19 +90,18 @@ A sentence is a theorem of $\GL$ if and only if, under every interpretation, the
 It's no surprise that a $\GL$ theorem, when interpreted, is a $\PA$ theorem.
 I've been assuming this property, "arithmetic soundness", without stating it.
 
-The profound theorem is "arithmetic completeness": that any modal logic sentence that is a $\PA$ theorem under every interpretation is a $\GL$ theorem.
+The profound theorem is "arithmetic completeness".
+If a sentence of modal logic is a $\PA$ theorem under every interpretation, then it's a $\GL$ theorem.
+
 For example, Gödel's second incompleteness theorem is a simple case, with no sentence letters to interpret.
 When translated to $\PA$, it's a $\PA$ theorem, so it's a $\GL$ theorem.
-
-$\GL$ is decidable, so any question about $\PA$ provability that can be written in
-modal logic can be decided.
 
 ## Modal logic: proving Löb's theorem, or assuming it?
 
 We took Löb's theorem as an axiom of $\GL$.
 
 If you see anyone on LessWrong doing a modal logic proof of Löb's theorem, they're not using $\GL$, they're using $\KF$.
-Like with the statement of Gödel's second theorem, the argument requires an extra self-referential sentence.
+As with the statement of Gödel's second theorem, the argument requires an extra self-referential sentence in the premises.
 
 The arithmetic completeness of $\GL$ shows, in a way, that this is the _last_ metamathematical proof you need to do in $\KF$.
 Once you've proved Löb's theorem, you can take it as an axiom in $\GL$ and decide everything else you can state within the language.
