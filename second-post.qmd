@@ -28,7 +28,7 @@ Let $\Prov(x)$ be the provability predicate, so that $\Prov(\gn{P})$ says $P$ is
 
 The second incompleteness theorem, expressed as a $\PA$ theorem:
 
-$$ \rul{\lnot \Prov(\gn{0=1})}{\lnot \Prov(\gn{\lnot \Prov(\gn{0=1})} $$
+$$ \rul{\lnot \Prov(\gn{0=1})}{\lnot \Prov(\gn{\lnot \Prov(\gn{0=1})})} $$
 
 $\PA$ does prove this.
 (That is, it proves a material conditional, with the premise above the line as the antecedent, and the conclusion below the line as the consequent.)
@@ -45,24 +45,24 @@ $$ \rul{\lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
 
 In my previous post I wrote about $\KF$, a system of modal logic that includes the basic axioms we expect to hold of a provability predicate.
 
-The second incompleteness theorem, in the form above, was _not_ a theorem of K4.
+The second incompleteness theorem, in the form above, was _not_ a theorem of $\KF$.
 
-What we could prove in K4 was a conditional that includes the Gödel sentence in the premises:
+What we could prove in $\KF$ was a conditional that includes the Gödel sentence in the premises:
 
 $$ \rul{G \leftrightarrow \lnot\Box G \\ \Box( G \leftrightarrow \lnot\Box G) \\ \lnot\Box\bot}{\lnot\Box\lnot\Box\bot} $$
 
-That makes sense, because you do use the Gödel's sentence to prove the incompleteness theorem.
+That makes sense, because you do use the Gödel sentence to prove the incompleteness theorem.
 
 But the way I sold $\KF$ was that it mechanizes metamathematics.
 What's cool about it is it has a decision procedure based on the semantics.
 
-But $\KF$ Doesn't give us a decision procedure for statements about provability in $\PA$.
-We can tell because our statement of Gödel's second theorem in $\PA$ is not a $\KF$ theorem.
+But $\KF$ doesn't give us a decision procedure for statements about provability in $\PA$.
+We can tell because Gödel's second theorem is a $\PA$ theorem, but its translation into modal logic is not a $\KF$ theorem.
 So just translating from $\PA$ to modal logic and running the $\KF$ decision procedure doesn't work.
 
 ## Deciding $\PA$ statements about provability
 
-We _can_ decide all statements about $\PA$ in modal logic.
+We _can_ decide statements about provability in $\PA$ with modal logic.
 We do it by adding Löb's theorem as an axiom schema.
 For every sentence $P$, this is an axiom:
 
@@ -71,21 +71,21 @@ $$ \rul{\Box(\Box P \to P)}{\Box P} $$
 Adding those axioms to $\KF$, the resulting modal logic is called $\GL$, for Gödel and Löb.
 
 $\GL$, like $\KF$, is decidable.
-Unlike $\KF$, any statement about provability is a theorem of $\GL$.
+Unlike $\KF$, $\GL$ proves every statement about provability that $\PA$ proves.
 
 We'll have to get more precise about that.
-(Is "the twin prime theorem is provable" a statement about provability?)
+(Is "the twin prime conjecture is provable" a statement about provability?)
 
 ## Interpreting $\GL$ as $\PA$
 
 We'll start by getting more precise about interpreting $\GL$ sentences as $\PA$ sentences.
-I think of interpreting as a little find-and-replace script: replace $\bot$ with $0=1$, replace $\Box$ with the provability predicate.
+I think of interpreting as a little find-and-replace script: replace $\bot$ with $0=1$, replace each $\Box A$ with $\Prov(\gn{A})$.
 But we also have to replace "sentence letters", elementary symbols of the modal logic, with $\PA$ sentences.
 For example, the letter $G$ with the complex Gödel statement we constructed in $\PA$.
 
 The usual way to think about an interpretation is not as a program but as a function: an interpretation of a modal logic sentence is a mapping from all the sentence letters to sentences of $\PA$.
 
-A sentence is a theorem of $\GL$ if and only if every interpreation is a theorem of $\PA.
+A sentence is a theorem of $\GL$ if and only if, under every interpretation, the resulting $\PA$ sentence is a theorem of $\PA$.
 
 $\GL$ is decidable, so any question about $\PA$ provability that can be written in
 modal logic can be decided.
