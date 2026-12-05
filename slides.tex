@@ -304,7 +304,7 @@ we'll see what we need to add.
 \protect\phantomsection\label{luxf6bs-theorem}
 In K4, for any sentence \(P\):
 
-\[ \rul{L \leftrightarrow (\BoxL \to P) \\ \Box\bigl(L \leftrightarrow (\BoxL \to P)\bigr) \\ \Box(\Box P \to P)}{\Box P} \]
+\[ \rul{\lambda \leftrightarrow (\Box\lambda \to P) \\ \Box\bigl(\lambda \leftrightarrow (\Box\lambda \to P)\bigr) \\ \Box(\Box P \to P)}{\Box P} \]
 
 We want:
 
@@ -331,20 +331,6 @@ arithmetic, and \(\Box\) as \(\Prov\).
 
 \(\GL\) is decidable, so any question about \(\PA\) provability that can
 be written in modal logic can be decided.
-\end{frame}
-
-\begin{frame}[fragile]{A provability logic REPL}
-\protect\phantomsection\label{a-provability-logic-repl}
-\texttt{decide-provability}: tableaux for \(\GL\) in Lean, and
-\texttt{rtableau}, a Python wrapper of it.
-
-\bigskip
-
-{\small\begin{alltt}
-with Decider(path) as d:
-        d.closed(d.tableau("\(\Box(\Box\)p \(\to\) p) \(\to\) \(\Box\)p"))  \# True
-        d.closed(d.tableau("\(\Box\)p \(\to\) p"))  \# False
-\end{alltt}}
 \end{frame}
 
 \section{Rosser's trick}\label{rossers-trick}
