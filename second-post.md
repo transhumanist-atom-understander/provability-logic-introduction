@@ -85,6 +85,26 @@ For example, the letter $G$ with the complex Gödel statement we constructed in 
 The usual way to think about an interpretation is not as a program but as a function: an interpretation of a modal logic sentence is a mapping from all the sentence letters to sentences of $\mathrm{PA}$.
 
 A sentence is a theorem of $\mathrm{GL}$ if and only if, under every interpretation, the resulting $\mathrm{PA}$ sentence is a theorem of $\mathrm{PA}$.
+This property is called "arithmetic completeness".
 
 $\mathrm{GL}$ is decidable, so any question about $\mathrm{PA}$ provability that can be written in
 modal logic can be decided.
+
+## Modal logic: proving Löb's theorem, or assuming it?
+
+We took Löb's theorem as an axiom of $\mathrm{GL}$.
+
+If you see anyone on LessWrong doing a modal logic proof of Löb's theorem, they're not using $\mathrm{GL}$, they're using $\mathrm{K4}$.
+Like with the statement of Gödel's second theorem, the argument requires an extra self-referential sentence.
+
+The arithmetic completeness of $\mathrm{GL}$ shows, in a way, that this is the *last* metamathematical proof you need to do in $\mathrm{K4}$.
+Once you've proved Löb's theorem, you can take it as an axiom in $\mathrm{GL}$ and decide everything else you can state within the language.
+
+But what do we actually want to prove, beyond Löb's theorem?
+When I read expositions of provability logic, once they've explained $\mathrm{GL}$, they don't seem to have interesting example sentences to try it on.
+
+$\mathrm{GL}$ gets interesting when you have an *application* of provability logic.
+For me that's open-source game theory.
+To do [a open-source prisoner's dilemma tournament](https://arxiv.org/abs/1401.5577), you use $\mathrm{GL}$ to resolve the matches.
+
+There's more to say in metamathematics, but it requires going beyond the little language of $\mathrm{GL}$.
