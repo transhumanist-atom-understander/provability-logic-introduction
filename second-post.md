@@ -13,7 +13,7 @@ Using the provability predicate, you can write the claim "there's no proof of 0=
 Gödel's second incompleteness theorem says that if $\mathrm{PA}$ is in fact consistent, then it cannot prove itself consistent.
 This sentence in $\mathrm{PA}$ asserting the consistency of $\mathrm{PA}$ is not provable.
 
-## Gödel's second incompleteness theorem in PA
+## Gödel's second incompleteness theorem in $\mathrm{PA}$
 
 Let $\mathrm{Prov}(x)$ be the provability predicate, so that $\mathrm{Prov}(\ulcorner P \urcorner)$ says $P$ is provable.
 
@@ -85,7 +85,8 @@ For example, the letter $G$ with the complex Gödel statement we constructed in 
 The usual way to think about an interpretation is not as a program but as a function: an interpretation of a modal logic sentence is a mapping from all the sentence letters to sentences of $\mathrm{PA}$.
 
 A sentence is a theorem of $\mathrm{GL}$ if and only if, under every interpretation, the resulting $\mathrm{PA}$ sentence is a theorem of $\mathrm{PA}$.
-This property is called "arithmetic completeness".
+The "if" direction is called "arithmetic completeness", and was proved by Robert Solovay.
+(The "only if" direction, "arithmetic soundness", is the easy one.)
 
 $\mathrm{GL}$ is decidable, so any question about $\mathrm{PA}$ provability that can be written in
 modal logic can be decided.
@@ -105,6 +106,6 @@ When I read expositions of provability logic, once they've explained $\mathrm{GL
 
 $\mathrm{GL}$ gets interesting when you have an *application* of provability logic.
 For me that's open-source game theory.
-To do [a open-source prisoner's dilemma tournament](https://arxiv.org/abs/1401.5577), you use $\mathrm{GL}$ to resolve the matches.
+To do [an open-source prisoner's dilemma tournament](https://arxiv.org/abs/1401.5577), you use $\mathrm{GL}$ to resolve the matches.
 
 There's more to say in metamathematics, but it requires going beyond the little language of $\mathrm{GL}$.
