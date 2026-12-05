@@ -107,9 +107,9 @@ The arithmetic completeness of $\mathrm{GL}$ shows, in a way, that this is the *
 Once you've proved Löb's theorem, you can take it as an axiom in $\mathrm{GL}$ and decide everything else you can state within the language.
 
 But what do we actually want to prove, beyond Löb's theorem?
-When I read expositions of provability logic, once they've explained $\mathrm{GL}$, they don't seem to have interesting example sentences to try it on.
+When I read expositions of provability logic, once they've explained $\mathrm{GL}$, they don't seem to have interesting example sentences to run through the decision procedure.
 
-$\mathrm{GL}$ gets interesting when you have an *application* of provability logic.
+The $\mathrm{GL}$ decision procedure helps with applications of provability logic to other subjects.
 For me that's open-source game theory.
 To do [an open-source prisoner's dilemma tournament](https://arxiv.org/abs/1401.5577), you use $\mathrm{GL}$ to resolve the matches.
 
