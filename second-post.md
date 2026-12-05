@@ -85,8 +85,13 @@ For example, the letter $G$ with the complex Gödel statement we constructed in 
 The usual way to think about an interpretation is not as a program but as a function: an interpretation of a modal logic sentence is a mapping from all the sentence letters to sentences of $\mathrm{PA}$.
 
 A sentence is a theorem of $\mathrm{GL}$ if and only if, under every interpretation, the resulting $\mathrm{PA}$ sentence is a theorem of $\mathrm{PA}$.
-The "if" direction is called "arithmetic completeness", and was proved by Robert Solovay.
-(The "only if" direction, "arithmetic soundness", is the easy one.)
+
+It's no surprise that a $\mathrm{GL}$ theorem, when interpreted, is a $\mathrm{PA}$ theorem.
+I've been assuming this property, "arithmetic soundness", without stating it.
+
+The profound theorem is "arithmetic completeness": that any modal logic sentence true under any interpretation is a $\mathrm{GL}$ theorem.
+For example, Gödel's second incompleteness theorem is a simple case, with no sentence letters to interpret.
+When translated to $\mathrm{PA}$, it's a $\mathrm{PA}$ theorem, so it's a $\mathrm{GL}$ theorem.
 
 $\mathrm{GL}$ is decidable, so any question about $\mathrm{PA}$ provability that can be written in
 modal logic can be decided.
@@ -108,4 +113,4 @@ $\mathrm{GL}$ gets interesting when you have an *application* of provability log
 For me that's open-source game theory.
 To do [an open-source prisoner's dilemma tournament](https://arxiv.org/abs/1401.5577), you use $\mathrm{GL}$ to resolve the matches.
 
-There's more to say in metamathematics, but it requires going beyond the little language of $\mathrm{GL}$.
+But if you want a nice mechanical approach to Gödel's incompleteness theorems and Löb's theorem, you want $\mathrm{K4}$.
