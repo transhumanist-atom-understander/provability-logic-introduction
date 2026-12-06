@@ -26,7 +26,7 @@ $$
 \mathrm{PA}\nvdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \imp \lnot \mathrm{Prov}(\ulcorner \lnot G \urcorner)
 $$
 
-This clashes with I thought I knew, at the level of knowledge where you've read Gödel Escher Bach and forgotten most of it.
+This clashes with what I thought I knew, at the level of knowledge where you've read Gödel, Escher, Bach and forgotten most of it.
 
 A formal system that can express Peano arithmetic cannot be both consistent and complete.
 Gödel proved this, using his self-referential sentence, right?
@@ -35,24 +35,24 @@ Not quite.
 Consistency does not rule out a refutation of $G$, and thus does not rule out completeness.
 
 Not long after Gödel's paper, a guy named Rosser filled in the gap.
-The Rosser sentence that is neither provable nor refutable, according to $\mathrm{PA}$ with consistency of $\mathrm{PA}$.
+The Rosser sentence is neither provable nor refutable, according to $\mathrm{PA}$ with consistency of $\mathrm{PA}$.
 
 Expressing it will require going beyond the provability predicate used to write $G$.
-Previously [I posted about provability logic](https://www.lesswrong.com/posts/4Ydvw5dEomWZ9cphq/modal-logic-as-a-decision-procedure-for-the-pa-provability), and I said that there was a omplete answer to any question about the $\mathrm{PA}$ provability predicate.
+Previously [I posted about provability logic](https://www.lesswrong.com/posts/4Ydvw5dEomWZ9cphq/modal-logic-as-a-decision-procedure-for-the-pa-provability), and I said that there was a complete answer to any question about the $\mathrm{PA}$ provability predicate.
 You translate it into modal logic, and use the decision procedure.
 But that only works for questions within its language, and for the Rosser sentence we'll have to go beyond it.
 
 ## The Gödel and Rosser sentences as claims about proof searches
 
 $G$ asserts the nonexistence of a proof of $G$.
-Can be thought of as describing this program:
+It can be thought of as describing this program:
 
 `for proof in PA:     if proof proves G:         return False`
 
 $G$ is the assertion that this program runs forever, without finding a proof of $G$.
 
 I'll call the Rosser sentence $R$.
-It's defined in terms of a simultaneously search through $\mathrm{PA}$ proofs for either a proof or refutation of $R$:
+It's defined in terms of a simultaneous search through $\mathrm{PA}$ proofs for either a proof or refutation of $R$:
 
 `for proof in PA:     if proof proves R:         return False     if proof proves ¬R:         return True`
 
