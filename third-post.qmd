@@ -90,7 +90,7 @@ $$PA \vdash G \leftrightarrow \lnot \Prov(\gn{G})$$
 
 For the Rosser sentence, we have that it is provable iff it is refutable:
 
-$$PA \vdash R \leftrightarrow \Prov(\gn{\lnot R})$$
+$$PA \Prov(\gn{R}) \leftrightarrow \Prov(\gn{\lnot R})$$
 
 ## The logic of simultaneous search
 
