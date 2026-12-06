@@ -88,11 +88,11 @@ $$\PA \vdash \lnot \Prov(\gn{0=1}) \to \lnot \Prov(\gn{\lnot R})$$
 You can prove these both by way of an intermediate lemma, which I like because it looks sort of like a variant of the Gödel sentence.
 For the Gödel sentence we have that it is true iff it is not provable:
 
-$$PA \vdash G \leftrightarrow \lnot \Prov(\gn{G})$$
+$$\PA \vdash G \leftrightarrow \lnot \Prov(\gn{G})$$
 
 For the Rosser sentence, we have that it is provable iff it is refutable:
 
-$$PA \vdash \Prov(\gn{R}) \leftrightarrow \Prov(\gn{\lnot R})$$
+$$\PA \vdash \Prov(\gn{R}) \leftrightarrow \Prov(\gn{\lnot R})$$
 
 ## The logic of simultaneous search
 
