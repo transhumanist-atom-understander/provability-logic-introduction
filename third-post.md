@@ -65,6 +65,8 @@ It's defined in terms of a simultaneous search through $\mathrm{PA}$ proofs for 
 $R$ is the assertion that this program returns True.
 In fact you can think of this program as computing the truth value of $R$.
 
+## Incompleteness: the Rosser sentence is neither provable nor refutable
+
 Like the Gödel sentence, $R$ cannot be proved in $\mathrm{PA}$.
 And like the Gödel sentence, this can be proved in $\mathrm{PA}$ with consistency:
 
@@ -88,7 +90,7 @@ $$
 For the Rosser sentence, we have that it is provable iff it is refutable:
 
 $$
-PA \mathrm{Prov}(\ulcorner R \urcorner) \leftrightarrow \mathrm{Prov}(\ulcorner \lnot R \urcorner)
+PA \vdash \mathrm{Prov}(\ulcorner R \urcorner) \leftrightarrow \mathrm{Prov}(\ulcorner \lnot R \urcorner)
 $$
 
 ## The logic of simultaneous search
