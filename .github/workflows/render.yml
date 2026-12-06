@@ -7,6 +7,7 @@ on:
       - slides.qmd
       - first-post.qmd
       - second-post.qmd
+      - third-post.qmd
       - preamble.tex
       - macros.tex
       - gfm-math.lua
@@ -33,10 +34,11 @@ jobs:
       # Pandoc expands the macros from macros.tex, since GitHub can't.
       - run: quarto render first-post.qmd
       - run: quarto render second-post.qmd
+      - run: quarto render third-post.qmd
 
       - name: Commit the rendered files if they changed
         run: |
-          git add slides.tex first-post.md second-post.md
+          git add slides.tex first-post.md second-post.md third-post.md
           if git diff --cached --quiet; then
             echo "slides.tex and the posts unchanged"
             exit 0
