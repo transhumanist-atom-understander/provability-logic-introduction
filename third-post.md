@@ -78,6 +78,19 @@ $$
 \mathrm{PA}\vdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \to \lnot \mathrm{Prov}(\ulcorner \lnot R \urcorner)
 $$
 
+You can prove these both by way of an intermediate lemma, which I like because it looks sort of like a variant of the Gödel sentence.
+For the Gödel sentence we have that it is true iff it is not provable:
+
+$$
+PA \vdash G \leftrightarrow \lnot \mathrm{Prov}(\ulcorner G \urcorner)
+$$
+
+For the Rosser sentence, we have that it is provable iff it is refutable:
+
+$$
+PA \vdash R \leftrightarrow \mathrm{Prov}(\ulcorner \lnot R \urcorner)
+$$
+
 ## The logic of simultaneous search
 
 Modal logic can be extended with an ordering operator to express sentences like the Rosser sentence, and the resulting logic is also decidable.
