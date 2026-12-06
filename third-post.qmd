@@ -1,0 +1,29 @@
+---
+format:
+  gfm:
+    wrap: preserve
+from: markdown-smart
+filters:
+  - gfm-math.lua
+---
+
+{{< include macros.tex >}}
+
+Incompleteness.
+We want a sentence that is neither provable nor refutable in Peano Arithmetic ($\PA$).
+
+Gödel's sentence, right?
+$G$, which says "there's no proof of $G$".
+
+$\PA$ can prove that, assuming consistency, there is no proof of $G$:
+
+$$\PA \vdash \lnot \Prov(\gn{0=1}) \imp \lnot \Prov(\gn{G})$$
+
+Which, yes, is precisely what $G$ says.
+Assuming consistency, it's an unprovable truth.
+
+But that's not what we're looking for.
+Is $G$ refutable?
+That is, is there a proof of $\lnot G$?
+
+Even assuming consistency, $\PA$ cannot rule out a refutation of $G$.
