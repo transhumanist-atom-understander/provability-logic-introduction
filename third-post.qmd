@@ -35,21 +35,21 @@ There is a sentence that is neither provable nor refutable, according to $\PA$ w
 $G$ asserts the nonexistence of a proof of $G$.
 Can be thought of as describing this program:
 
-```
+``
 for proof in PA:
     if proof proves G:
         return False
-```
+``
 
 $G$ is the assertion that this program runs forever, without finding a proof of $G$.
 
-```
+``
 for proof in PA:
     if proof proves R:
         return False
     if proof proves ¬R:
         return True
-```
+``
 
 $R$ is the assertion that this program returns True.
 In fact you can think of this program as computing the truth value of $R$.
