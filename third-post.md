@@ -1,6 +1,6 @@
 
 
-We want a sentence that is neither provable nor refutable in Peano Arithmetic ($\mathrm{PA}$).
+We want a sentence that is neither provable nor refutable in Peano arithmetic ($\mathrm{PA}$).
 (By a "refutation" I mean a proof of the negation.)
 
 Gödel's sentence, right?
@@ -28,7 +28,7 @@ $$
 
 This clashes with I thought I knew, at the level of knowledge where you've read Gödel Escher Bach and forgotten most of it.
 
-A formal system that can express Peano Arithmetic cannot be both consistent and complete.
+A formal system that can express Peano arithmetic cannot be both consistent and complete.
 Gödel proved this, using his self-referential sentence, right?
 
 Not quite.
