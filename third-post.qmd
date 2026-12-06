@@ -9,7 +9,7 @@ filters:
 
 {{< include macros.tex >}}
 
-We want a sentence that is neither provable nor refutable in Peano Arithmetic ($\PA$).
+We want a sentence that is neither provable nor refutable in Peano arithmetic ($\PA$).
 (By a "refutation" I mean a proof of the negation.)
 
 Gödel's sentence, right?
@@ -33,7 +33,7 @@ $$\PA \nvdash \lnot \Prov(\gn{0=1}) \imp \lnot \Prov(\gn{\lnot G})$$
 
 This clashes with I thought I knew, at the level of knowledge where you've read Gödel Escher Bach and forgotten most of it.
 
-A formal system that can express Peano Arithmetic cannot be both consistent and complete.
+A formal system that can express Peano arithmetic cannot be both consistent and complete.
 Gödel proved this, using his self-referential sentence, right?
 
 Not quite.
