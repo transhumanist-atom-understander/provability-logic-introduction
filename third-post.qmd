@@ -17,7 +17,7 @@ $G$, which says "there's no proof of $G$".
 
 $\PA$ can prove that, assuming consistency, there is no proof of $G$.
 
-$$\PA \vdash \lnot \Prov(\gn{0=1}) \imp \lnot \Prov(\gn{G})$$
+$$\PA \vdash \lnot \Prov(\gn{0=1}) \to \lnot \Prov(\gn{G})$$
 
 Which, yes, is precisely what $G$ says.
 Assuming consistency, it's an unprovable truth.
@@ -29,7 +29,7 @@ That is, is there a proof of $\lnot G$?
 
 Even assuming consistency, $\PA$ cannot rule out a refutation of $G$:
 
-$$\PA \nvdash \lnot \Prov(\gn{0=1}) \imp \lnot \Prov(\gn{\lnot G})$$
+$$\PA \nvdash \lnot \Prov(\gn{0=1}) \to \lnot \Prov(\gn{\lnot G})$$
 
 This clashes with what I thought I knew, at the level of knowledge where you've read Gödel, Escher, Bach and forgotten most of it.
 
@@ -52,24 +52,24 @@ But that only works for questions within its language, and for the Rosser senten
 $G$ asserts the nonexistence of a proof of $G$.
 It can be thought of as describing this program:
 
-``
+```
 for proof in PA:
     if proof proves G:
         return False
-``
+```
 
 $G$ is the assertion that this program runs forever, without finding a proof of $G$.
 
 I'll call the Rosser sentence $R$.
 It's defined in terms of a simultaneous search through $\PA$ proofs for either a proof or refutation of $R$:
 
-``
+```
 for proof in PA:
     if proof proves R:
         return False
     if proof proves ¬R:
         return True
-``
+```
 
 $R$ is the assertion that this program returns True.
 In fact you can think of this program as computing the truth value of $R$.
@@ -77,11 +77,11 @@ In fact you can think of this program as computing the truth value of $R$.
 Like the Gödel sentence, $R$ cannot be proved in $\PA$.
 And like the Gödel sentence, this can be proved in $\PA$ with consistency:
 
-$$\PA \vdash \lnot \Prov(\gn{0=1}) \imp \lnot \Prov(\gn{R})$$
+$$\PA \vdash \lnot \Prov(\gn{0=1}) \to \lnot \Prov(\gn{R})$$
 
 But also, $R$ cannot be refuted in $\PA$, and this can be proved in $\PA$ with consistency:
 
-$$\PA \vdash \lnot \Prov(\gn{0=1}) \imp \lnot \Prov(\gn{\lnot R})$$
+$$\PA \vdash \lnot \Prov(\gn{0=1}) \to \lnot \Prov(\gn{\lnot R})$$
 
 ## The logic of simultaneous search
 
