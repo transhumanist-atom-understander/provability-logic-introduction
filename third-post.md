@@ -9,7 +9,7 @@ $G$, which says "there's no proof of $G$".
 $\mathrm{PA}$ can prove that, assuming consistency, there is no proof of $G$.
 
 $$
-\mathrm{PA}\vdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \imp \lnot \mathrm{Prov}(\ulcorner G \urcorner)
+\mathrm{PA}\vdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \to \lnot \mathrm{Prov}(\ulcorner G \urcorner)
 $$
 
 Which, yes, is precisely what $G$ says.
@@ -23,7 +23,7 @@ That is, is there a proof of $\lnot G$?
 Even assuming consistency, $\mathrm{PA}$ cannot rule out a refutation of $G$:
 
 $$
-\mathrm{PA}\nvdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \imp \lnot \mathrm{Prov}(\ulcorner \lnot G \urcorner)
+\mathrm{PA}\nvdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \to \lnot \mathrm{Prov}(\ulcorner \lnot G \urcorner)
 $$
 
 This clashes with what I thought I knew, at the level of knowledge where you've read Gödel, Escher, Bach and forgotten most of it.
@@ -47,14 +47,20 @@ But that only works for questions within its language, and for the Rosser senten
 $G$ asserts the nonexistence of a proof of $G$.
 It can be thought of as describing this program:
 
-`for proof in PA:     if proof proves G:         return False`
+    for proof in PA:
+        if proof proves G:
+            return False
 
 $G$ is the assertion that this program runs forever, without finding a proof of $G$.
 
 I'll call the Rosser sentence $R$.
 It's defined in terms of a simultaneous search through $\mathrm{PA}$ proofs for either a proof or refutation of $R$:
 
-`for proof in PA:     if proof proves R:         return False     if proof proves ¬R:         return True`
+    for proof in PA:
+        if proof proves R:
+            return False
+        if proof proves ¬R:
+            return True
 
 $R$ is the assertion that this program returns True.
 In fact you can think of this program as computing the truth value of $R$.
@@ -63,13 +69,13 @@ Like the Gödel sentence, $R$ cannot be proved in $\mathrm{PA}$.
 And like the Gödel sentence, this can be proved in $\mathrm{PA}$ with consistency:
 
 $$
-\mathrm{PA}\vdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \imp \lnot \mathrm{Prov}(\ulcorner R \urcorner)
+\mathrm{PA}\vdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \to \lnot \mathrm{Prov}(\ulcorner R \urcorner)
 $$
 
 But also, $R$ cannot be refuted in $\mathrm{PA}$, and this can be proved in $\mathrm{PA}$ with consistency:
 
 $$
-\mathrm{PA}\vdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \imp \lnot \mathrm{Prov}(\ulcorner \lnot R \urcorner)
+\mathrm{PA}\vdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \to \lnot \mathrm{Prov}(\ulcorner \lnot R \urcorner)
 $$
 
 ## The logic of simultaneous search
