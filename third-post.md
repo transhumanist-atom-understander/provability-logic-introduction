@@ -88,7 +88,7 @@ $$
 For the Rosser sentence, we have that it is provable iff it is refutable:
 
 $$
-PA \vdash R \leftrightarrow \mathrm{Prov}(\ulcorner \lnot R \urcorner)
+PA \mathrm{Prov}(\ulcorner R \urcorner) \leftrightarrow \mathrm{Prov}(\ulcorner \lnot R \urcorner)
 $$
 
 ## The logic of simultaneous search
