@@ -84,13 +84,13 @@ You can prove these both by way of an intermediate lemma, which I like because i
 For the Gödel sentence we have that it is true iff it is not provable:
 
 $$
-PA \vdash G \leftrightarrow \lnot \mathrm{Prov}(\ulcorner G \urcorner)
+\mathrm{PA}\vdash G \leftrightarrow \lnot \mathrm{Prov}(\ulcorner G \urcorner)
 $$
 
 For the Rosser sentence, we have that it is provable iff it is refutable:
 
 $$
-PA \vdash \mathrm{Prov}(\ulcorner R \urcorner) \leftrightarrow \mathrm{Prov}(\ulcorner \lnot R \urcorner)
+\mathrm{PA}\vdash \mathrm{Prov}(\ulcorner R \urcorner) \leftrightarrow \mathrm{Prov}(\ulcorner \lnot R \urcorner)
 $$
 
 ## The logic of simultaneous search
