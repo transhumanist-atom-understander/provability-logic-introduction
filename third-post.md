@@ -26,7 +26,7 @@ $$
 \mathrm{PA}\nvdash \lnot \mathrm{Prov}(\ulcorner 0=1 \urcorner) \to \lnot \mathrm{Prov}(\ulcorner \lnot G \urcorner)
 $$
 
-This clashes with what I thought I knew, at the level of knowledge where you've read Gödel, Escher, Bach and forgotten most of it.
+This clashes with what I thought I knew, at the level of knowledge where you've read *Gödel, Escher, Bach* and forgotten most of it.
 
 A formal system that can express Peano arithmetic cannot be both consistent and complete.
 Gödel proved this, using his self-referential sentence, right?
