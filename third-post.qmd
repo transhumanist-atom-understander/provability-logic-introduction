@@ -74,6 +74,8 @@ for proof in PA:
 $R$ is the assertion that this program returns True.
 In fact you can think of this program as computing the truth value of $R$.
 
+## Incompleteness: the Rosser sentence is neither provable nor refutable
+
 Like the Gödel sentence, $R$ cannot be proved in $\PA$.
 And like the Gödel sentence, this can be proved in $\PA$ with consistency:
 
@@ -90,7 +92,7 @@ $$PA \vdash G \leftrightarrow \lnot \Prov(\gn{G})$$
 
 For the Rosser sentence, we have that it is provable iff it is refutable:
 
-$$PA \Prov(\gn{R}) \leftrightarrow \Prov(\gn{\lnot R})$$
+$$PA \vdash \Prov(\gn{R}) \leftrightarrow \Prov(\gn{\lnot R})$$
 
 ## The logic of simultaneous search
 
