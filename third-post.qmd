@@ -31,7 +31,7 @@ Even assuming consistency, $\PA$ cannot rule out a refutation of $G$:
 
 $$\PA \nvdash \lnot \Prov(\gn{0=1}) \to \lnot \Prov(\gn{\lnot G})$$
 
-This clashes with what I thought I knew, at the level of knowledge where you've read Gödel, Escher, Bach and forgotten most of it.
+This clashes with what I thought I knew, at the level of knowledge where you've read _Gödel, Escher, Bach_ and forgotten most of it.
 
 A formal system that can express Peano arithmetic cannot be both consistent and complete.
 Gödel proved this, using his self-referential sentence, right?
