@@ -33,6 +33,7 @@ Gödel proved this, using his self-referential sentence, right?
 
 Not quite.
 Consistency does not rule out a refutation of $G$, and thus does not rule out completeness.
+Or rather, $G$ is not the sentence to use to prove that consistency rules out completeness.
 
 Not long after Gödel's paper, a guy named Rosser filled in the gap.
 The Rosser sentence is neither provable nor refutable, according to $\mathrm{PA}$ with consistency of $\mathrm{PA}$.
