@@ -63,7 +63,6 @@ It's defined in terms of a simultaneous search through $\mathrm{PA}$ proofs for 
             return True
 
 $R$ is the assertion that this program returns True.
-In fact you can think of this program as computing the truth value of $R$.
 
 ## Incompleteness: the Rosser sentence is neither provable nor refutable
 
